@@ -14,6 +14,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { PassResult } from '../types'
 import { AI_MODELS } from '@/lib/ai/models'
+import { trackedOpenAIFetch } from '@/lib/usage/openai'
 
 interface EntityNameRow {
   id: string
@@ -118,7 +119,7 @@ export async function runEntityDiscovery(
         '"""',
       ].join('\n')
 
-      const res = await fetch('https://api.openai.com/v1/chat/completions', {
+      const res = await trackedOpenAIFetch('lore-agent-discovery')('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

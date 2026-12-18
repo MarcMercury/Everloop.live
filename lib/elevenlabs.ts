@@ -5,6 +5,8 @@
 // ═══════════════════════════════════════════════════════════
 
 import { ElevenLabsClient } from '@elevenlabs/elevenlabs-js'
+import { elevenLabsSfxCredits, elevenLabsTtsCredits, ELEVENLABS_USD_PER_CREDIT } from '@/lib/usage/pricing'
+import { recordUsage } from '@/lib/usage/record'
 
 // ─── Client Singleton ───────────────────────────────────
 
@@ -19,6 +21,24 @@ function getClient(): ElevenLabsClient {
     _client = new ElevenLabsClient({ apiKey })
   }
   return _client
+}
+
+function recordTts(modelId: string, text: string, ok = true): void {
+  const credits = elevenLabsTtsCredits(modelId, text.length)
+  recordUsage({
+    provider: 'elevenlabs',
+    feature: 'text-to-speech',
+    model: modelId,
+    units: text.length,
+    unitType: 'characters',
+    costUsd: ok ? credits * ELEVENLABS_USD_PER_CREDIT : 0,
+    ok,
+  })
+}
+
+/** Character quota for the account's current billing period. */
+export async function getElevenLabsSubscription() {
+  return getClient().user.subscription.get()
 }
 
 // ─── Voice Presets for Everloop ─────────────────────────
@@ -107,16 +127,23 @@ export async function textToSpeech(options: TTSOptions): Promise<Buffer> {
     throw new Error('Either voiceId or preset must be provided')
   }
 
-  const audioStream = await client.textToSpeech.convert(voiceId, {
-    text: options.text,
-    modelId,
-    voiceSettings: stability !== undefined || similarityBoost !== undefined
-      ? {
-          stability: stability ?? 0.5,
-          similarityBoost: similarityBoost ?? 0.75,
-        }
-      : undefined,
-  })
+  let audioStream
+  try {
+    audioStream = await client.textToSpeech.convert(voiceId, {
+      text: options.text,
+      modelId,
+      voiceSettings: stability !== undefined || similarityBoost !== undefined
+        ? {
+            stability: stability ?? 0.5,
+            similarityBoost: similarityBoost ?? 0.75,
+          }
+        : undefined,
+    })
+  } catch (err) {
+    recordTts(modelId, options.text, false)
+    throw err
+  }
+  recordTts(modelId, options.text)
 
   // Collect stream into buffer
   return streamToBuffer(audioStream as unknown as ReadableStream<Uint8Array>)
@@ -144,16 +171,23 @@ export async function textToSpeechStream(options: TTSOptions): Promise<ReadableS
     throw new Error('Either voiceId or preset must be provided')
   }
 
-  const audioStream = await client.textToSpeech.stream(voiceId, {
-    text: options.text,
-    modelId,
-    voiceSettings: stability !== undefined || similarityBoost !== undefined
-      ? {
-          stability: stability ?? 0.5,
-          similarityBoost: similarityBoost ?? 0.75,
-        }
-      : undefined,
-  })
+  let audioStream
+  try {
+    audioStream = await client.textToSpeech.stream(voiceId, {
+      text: options.text,
+      modelId,
+      voiceSettings: stability !== undefined || similarityBoost !== undefined
+        ? {
+            stability: stability ?? 0.5,
+            similarityBoost: similarityBoost ?? 0.75,
+          }
+        : undefined,
+    })
+  } catch (err) {
+    recordTts(modelId, options.text, false)
+    throw err
+  }
+  recordTts(modelId, options.text)
 
   return audioStream as unknown as ReadableStream
 }
@@ -171,10 +205,24 @@ export async function generateSoundEffect(
 ): Promise<Buffer> {
   const client = getClient()
 
-  const audioStream = await client.textToSoundEffects.convert({
-    text: options.text,
-    durationSeconds: options.duration_seconds,
-    promptInfluence: options.prompt_influence,
+  const credits = elevenLabsSfxCredits(options.duration_seconds)
+  let audioStream
+  try {
+    audioStream = await client.textToSoundEffects.convert({
+      text: options.text,
+      durationSeconds: options.duration_seconds,
+      promptInfluence: options.prompt_influence,
+    })
+  } catch (err) {
+    recordUsage({ provider: 'elevenlabs', feature: 'sound-effects', ok: false })
+    throw err
+  }
+  recordUsage({
+    provider: 'elevenlabs',
+    feature: 'sound-effects',
+    units: credits,
+    unitType: 'credits',
+    costUsd: credits * ELEVENLABS_USD_PER_CREDIT,
   })
 
   return streamToBuffer(audioStream as unknown as ReadableStream<Uint8Array>)

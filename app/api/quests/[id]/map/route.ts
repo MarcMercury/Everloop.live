@@ -134,6 +134,7 @@ export async function POST(
       prompt,
       size: 1024,
       quality: 'medium',
+      feature: 'quest-map',
     })
 
     const fileName = `${user.id}/quest-${quest.id}/map-${sceneId ?? 'scene'}-${Date.now()}.png`

@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
-import { openai } from '@ai-sdk/openai'
+import { openaiModel } from '@/lib/usage/openai'
 import { streamText } from 'ai'
 import { rateLimitResponse } from '@/lib/rate-limit'
 import { AI_MODELS } from '@/lib/ai/models'
@@ -62,7 +62,7 @@ When suggesting spells or abilities, format them as: **Spell Name** (Level X, Sl
 When suggesting skill checks, format as: **Skill (Ability)** — DC estimate and what it might reveal.`
 
   const result = streamText({
-    model: openai(AI_MODELS.text),
+    model: openaiModel('celestial', AI_MODELS.text),
     system: systemPrompt,
     messages: [
       ...(context ? [{ role: 'user' as const, content: `Current situation context: ${context}` }] : []),

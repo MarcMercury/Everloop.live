@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import OpenAI from 'openai'
+import { openaiClient } from '@/lib/usage/openai'
 import { createClient } from '@/lib/supabase/server'
 import { AI_MODELS } from '@/lib/ai/models'
 
@@ -22,7 +22,7 @@ export async function POST() {
     return NextResponse.json({ error: 'OpenAI not configured' }, { status: 500 })
   }
 
-  const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+  const client = openaiClient('map-depth')
 
   try {
     const response = await client.images.generate({

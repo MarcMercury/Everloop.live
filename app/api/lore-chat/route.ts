@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextRequest } from 'next/server'
-import OpenAI from 'openai'
+import type OpenAI from 'openai'
+import { openaiClient } from '@/lib/usage/openai'
 import { z } from 'zod'
 import { parseBody } from '@/lib/api/parse-body'
 import { rateLimitResponse } from '@/lib/rate-limit'
@@ -51,7 +52,7 @@ export async function POST(request: NextRequest) {
   const { question, history } = parsed.data
 
   try {
-    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+    const openai = openaiClient('lore-chat')
 
     // Step 1: Generate embedding for the user's question
     const embeddingResponse = await openai.embeddings.create({
@@ -209,6 +210,7 @@ ${question}`,
       max_tokens: 800,
       temperature: 0.4,
       stream: true,
+      stream_options: { include_usage: true },
     })
 
     // Return as SSE stream

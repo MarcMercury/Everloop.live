@@ -427,8 +427,8 @@ export async function hydrateEntity(entityId: string) {
   }
   
   // Generate embedding
-  const { default: OpenAI } = await import('openai')
-  const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+  const { openaiClient } = await import('@/lib/usage/openai')
+  const openai = openaiClient('entity-embedding')
   
   try {
     const embeddingResponse = await openai.embeddings.create({

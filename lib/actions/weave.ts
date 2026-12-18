@@ -2,12 +2,8 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { rateLimitError } from '@/lib/rate-limit'
-import OpenAI from 'openai'
+import { openaiClient } from '@/lib/usage/openai'
 import { AI_MODELS } from '@/lib/ai/models'
-
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-})
 
 interface WeaveParams {
   entityId: string
@@ -111,7 +107,7 @@ ${params.contextAfter.slice(0, 500)}
 Write a single paragraph that introduces ${entity.name} into the story at this point. The paragraph should flow naturally from the context provided.`
 
     // Call OpenAI
-    const completion = await openai.chat.completions.create({
+    const completion = await openaiClient('weave').chat.completions.create({
       model: AI_MODELS.text,
       messages: [
         { role: 'system', content: systemPrompt },

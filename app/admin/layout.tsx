@@ -66,6 +66,12 @@ export default async function AdminLayout({
                 >
                   Lore Agent
                 </Link>
+                <Link
+                  href="/admin/usage"
+                  className="text-parchment-muted hover:text-parchment transition-colors"
+                >
+                  Usage
+                </Link>
               </nav>
             </div>
             <Link

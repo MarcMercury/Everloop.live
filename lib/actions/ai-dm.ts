@@ -70,8 +70,8 @@ export async function generateAINarration(input: AINarrationInput): Promise<AINa
 
   try {
     // Lazy-load OpenAI to avoid import cost when not used
-    const { default: OpenAI } = await import('openai')
-    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+    const { openaiClient } = await import('@/lib/usage/openai')
+    const openai = openaiClient('ai-narration')
 
     const completion = await openai.chat.completions.create({
       model: AI_MODELS.text,
@@ -430,8 +430,8 @@ export async function advanceWorldClock(
   ).join('\n')
 
   try {
-    const { default: OpenAI } = await import('openai')
-    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+    const { openaiClient } = await import('@/lib/usage/openai')
+    const openai = openaiClient('world-clock')
 
     const completion = await openai.chat.completions.create({
       model: AI_MODELS.text,

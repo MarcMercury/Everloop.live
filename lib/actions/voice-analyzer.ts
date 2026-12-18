@@ -2,7 +2,7 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { rateLimitError } from '@/lib/rate-limit'
-import { openai } from '@ai-sdk/openai'
+import { openaiModel } from '@/lib/usage/openai'
 import { generateObject } from 'ai'
 import { z } from 'zod'
 import { 
@@ -92,7 +92,7 @@ export async function analyzeVoiceTone(
 
     // Get AI-powered voice/tone analysis
     const { object: voiceTone } = await generateObject({
-      model: openai(AI_MODELS.text),
+      model: openaiModel('voice-analysis', AI_MODELS.text),
       schema: VoiceToneSchema,
       prompt: `You are a literary analyst specializing in voice and tone analysis for the Everloop collaborative fiction universe. Everloop stories are characterized by a "contemplative, high-function, elegant" style.
 
@@ -146,7 +146,7 @@ export async function getQuickToneIndicator(
 
   try {
     const { object } = await generateObject({
-      model: openai(AI_MODELS.text),
+      model: openaiModel('tone-indicator', AI_MODELS.text),
       schema: z.object({
         tone: z.string(),
         confidence: z.number().min(0).max(100),

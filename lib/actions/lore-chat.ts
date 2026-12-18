@@ -35,8 +35,8 @@ export async function searchLoreBySemantic(query: string, count = 8): Promise<{
   if (limitError) return { success: false, error: limitError }
 
   try {
-    const { default: OpenAI } = await import('openai')
-    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+    const { openaiClient } = await import('@/lib/usage/openai')
+    const openai = openaiClient('lore-search')
 
     const embeddingResponse = await openai.embeddings.create({
       model: AI_MODELS.embedding,

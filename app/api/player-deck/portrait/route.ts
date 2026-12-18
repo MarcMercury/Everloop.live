@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
-import OpenAI from 'openai'
+import { openaiClient } from '@/lib/usage/openai'
 import { rateLimitResponse } from '@/lib/rate-limit'
 import { AI_MODELS } from '@/lib/ai/models'
 
@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
   if (!process.env.OPENAI_API_KEY) {
     return NextResponse.json({ error: 'OpenAI not configured' }, { status: 500 })
   }
-  const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+  const client = openaiClient('portrait')
 
   try {
     const response = await client.images.generate({

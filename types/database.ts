@@ -384,6 +384,33 @@ type DeclaredTables = {
   quest_dice_rolls: TableFrom<QuestDiceRoll>
   narrative_idols: TableFrom<NarrativeIdol>
   quest_npcs: TableFrom<QuestNpc>
+  // AI / API cost ledger (migration 20261218_002_api_cost_events.sql)
+  api_cost_events: TableFrom<
+    {
+      id: number
+      provider: string
+      feature: string
+      model: string | null
+      input_tokens: number
+      output_tokens: number
+      units: number
+      unit_type: string | null
+      cost_usd: number
+      ok: boolean
+      created_at: string
+    },
+    {
+      provider: string
+      feature: string
+      model?: string | null
+      input_tokens?: number
+      output_tokens?: number
+      units?: number
+      unit_type?: string | null
+      cost_usd?: number
+      ok?: boolean
+    }
+  >
   profiles: {
     Row: {
       id: string
@@ -889,6 +916,26 @@ type DeclaredFunctions = {
   consume_rate_limit: {
     Args: { p_bucket: string; p_feature: string; p_limit: number; p_window_seconds: number }
     Returns: Json
+  }
+  admin_api_cost_summary: {
+    Args: { p_since: string }
+    Returns: {
+      day: string
+      provider: string
+      feature: string
+      model: string | null
+      unit_type: string | null
+      calls: number
+      failures: number
+      input_tokens: number
+      output_tokens: number
+      units: number
+      cost_usd: number
+    }[]
+  }
+  admin_api_usage_by_user: {
+    Args: { p_since: string; p_limit?: number }
+    Returns: { user_id: string; username: string | null; requests: number; last_request: string }[]
   }
   increment_template_use_count: {
     Args: { template_id: string }

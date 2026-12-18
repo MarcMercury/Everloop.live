@@ -17,8 +17,10 @@
  * native image-generation endpoint (only vision input).
  */
 
-import OpenAI from 'openai'
 import { AI_MODELS } from '@/lib/ai/models'
+import { openaiClient } from '@/lib/usage/openai'
+import { perImageCost } from '@/lib/usage/pricing'
+import { recordUsage } from '@/lib/usage/record'
 
 export type ImageProvider = 'openai' | 'gemini' | 'stability'
 
@@ -30,6 +32,8 @@ export interface GenerateImageOptions {
   providers?: ImageProvider[]
   /** Quality hint passed to providers that honor it. */
   quality?: 'low' | 'medium' | 'high'
+  /** Feature label for the Admin → Usage dashboard. */
+  feature?: string
 }
 
 export interface GenerateImageResult {
@@ -56,7 +60,7 @@ async function tryOpenAI(opts: GenerateImageOptions): Promise<Buffer> {
   if (!process.env.OPENAI_API_KEY) {
     throw new Error('OPENAI_API_KEY not set')
   }
-  const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+  const client = openaiClient(opts.feature ?? 'image')
   // Only allow valid OpenAI sizes. For square, only 1024x1024 is supported.
   const size = '1024x1024' as const
   const response = await client.images.generate({
@@ -82,7 +86,7 @@ async function tryOpenAI(opts: GenerateImageOptions): Promise<Buffer> {
  * Try Imagen via the :predict endpoint. Imagen requires a paid-tier
  * Generative Language API key — free keys get a 404 on these models.
  */
-async function tryGeminiImagen(prompt: string, key: string, model: string): Promise<Buffer> {
+async function tryGeminiImagen(prompt: string, key: string, model: string, feature: string): Promise<Buffer> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:predict?key=${encodeURIComponent(
     key,
   )}`
@@ -111,6 +115,7 @@ async function tryGeminiImagen(prompt: string, key: string, model: string): Prom
   }
   const b64 = data.predictions?.[0]?.bytesBase64Encoded
   if (!b64) throw new Error('no image bytes')
+  recordImage('gemini', feature, model)
   return Buffer.from(b64, 'base64')
 }
 
@@ -119,7 +124,7 @@ async function tryGeminiImagen(prompt: string, key: string, model: string): Prom
  * Google has shipped this capability under several names; we accept any
  * that the caller's key happens to have access to.
  */
-async function tryGeminiFlashImage(prompt: string, key: string, model: string): Promise<Buffer> {
+async function tryGeminiFlashImage(prompt: string, key: string, model: string, feature: string): Promise<Buffer> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
     key,
   )}`
@@ -151,7 +156,10 @@ async function tryGeminiFlashImage(prompt: string, key: string, model: string): 
   const parts = data.candidates?.[0]?.content?.parts ?? []
   for (const p of parts) {
     const b64 = p.inlineData?.data
-    if (b64) return Buffer.from(b64, 'base64')
+    if (b64) {
+      recordImage('gemini', feature, model)
+      return Buffer.from(b64, 'base64')
+    }
   }
   throw new Error('no image bytes')
 }
@@ -169,7 +177,7 @@ async function tryGemini(opts: GenerateImageOptions): Promise<Buffer> {
 
   for (const model of AI_MODELS.imagen) {
     try {
-      return await tryGeminiImagen(opts.prompt, key, model)
+      return await tryGeminiImagen(opts.prompt, key, model, opts.feature ?? 'image')
     } catch (err) {
       errors.push(`${model}: ${err instanceof Error ? err.message : String(err)}`)
     }
@@ -177,12 +185,13 @@ async function tryGemini(opts: GenerateImageOptions): Promise<Buffer> {
 
   for (const model of AI_MODELS.geminiImage) {
     try {
-      return await tryGeminiFlashImage(opts.prompt, key, model)
+      return await tryGeminiFlashImage(opts.prompt, key, model, opts.feature ?? 'image')
     } catch (err) {
       errors.push(`${model}: ${err instanceof Error ? err.message : String(err)}`)
     }
   }
 
+  recordUsage({ provider: 'gemini', feature: opts.feature ?? 'image', ok: false })
   throw new Error(`Gemini image generation failed → ${errors.join(' | ')}`)
 }
 
@@ -205,10 +214,16 @@ async function tryStability(opts: GenerateImageOptions): Promise<Buffer> {
     body: form,
   })
   if (!res.ok) {
+    recordUsage({ provider: 'stability', feature: opts.feature ?? 'image', model: 'stable-image-core', ok: false })
     const text = await res.text().catch(() => '')
     throw new Error(`Stability HTTP ${res.status}: ${text.slice(0, 200)}`)
   }
+  recordImage('stability', opts.feature ?? 'image', 'stable-image-core')
   return Buffer.from(await res.arrayBuffer())
+}
+
+function recordImage(provider: 'gemini' | 'stability', feature: string, model: string): void {
+  recordUsage({ provider, feature, model, units: 1, unitType: 'images', costUsd: perImageCost(model) })
 }
 
 const RUNNERS: Record<ImageProvider, (o: GenerateImageOptions) => Promise<Buffer>> = {

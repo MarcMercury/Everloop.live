@@ -2,23 +2,11 @@
 
 import { createClient, createAdminClient } from '@/lib/supabase/server'
 import { rateLimitError } from '@/lib/rate-limit'
-import { openai } from '@ai-sdk/openai'
+import { openaiClient, openaiModel } from '@/lib/usage/openai'
 import { generateText } from 'ai'
-import OpenAI from 'openai'
 import { revalidatePath } from 'next/cache'
 import type { Json } from '@/types/database'
 import type { CanonEntityType } from '@/types/database'
-
-// Lazy initialization of OpenAI client for DALL-E
-let openaiClient: OpenAI | null = null
-function getOpenAIClient(): OpenAI {
-  if (!openaiClient) {
-    openaiClient = new OpenAI({
-      apiKey: process.env.OPENAI_API_KEY,
-    })
-  }
-  return openaiClient
-}
 
 // Generate a URL-friendly slug from a name
 function generateSlug(name: string): string {
@@ -114,7 +102,7 @@ export async function generateEntityDescription(input: GenerateDescriptionInput)
          Return ONLY the description text, no headers or labels.`
 
     const { text } = await generateText({
-      model: openai(AI_MODELS.textPremium),
+      model: openaiModel('entity-description', AI_MODELS.textPremium),
       prompt,
       maxOutputTokens: 800,
     })
@@ -235,7 +223,7 @@ export async function generateEntityImage(input: GenerateImageInput): Promise<{
 
     let response
     try {
-      response = await getOpenAIClient().images.generate({
+      response = await openaiClient('entity-image').images.generate({
         model: AI_MODELS.image,
         prompt,
         n: 1,

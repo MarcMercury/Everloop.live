@@ -2,16 +2,10 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { rateLimitError } from '@/lib/rate-limit'
-import { openai } from '@ai-sdk/openai'
+import { openaiClient, openaiModel } from '@/lib/usage/openai'
 import { generateObject } from 'ai'
 import { z } from 'zod'
-import OpenAI from 'openai'
 import { AI_MODELS } from '@/lib/ai/models'
-
-// Initialize OpenAI client for embeddings
-const openaiClient = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-})
 
 // Schema for the canon analysis response
 const CanonAnalysisSchema = z.object({
@@ -39,7 +33,7 @@ interface CanonEntity {
  * Generates an embedding for text using OpenAI's text-embedding-3-small model
  */
 async function generateEmbedding(text: string): Promise<number[]> {
-  const response = await openaiClient.embeddings.create({
+  const response = await openaiClient('canon-analysis').embeddings.create({
     model: AI_MODELS.embedding,
     input: text.slice(0, 8000), // Limit input to avoid token limits
   })
@@ -166,7 +160,7 @@ ${storyContent}
 Please analyze this story for canon compatibility and provide your assessment.`
 
     const { object: analysis } = await generateObject({
-      model: openai(AI_MODELS.text),
+      model: openaiModel('canon-analysis', AI_MODELS.text),
       schema: CanonAnalysisSchema,
       system: systemPrompt,
       prompt: userPrompt,

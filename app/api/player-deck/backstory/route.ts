@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
-import { openai } from '@ai-sdk/openai'
+import { openaiModel } from '@/lib/usage/openai'
 import { streamText } from 'ai'
 import { rateLimitResponse } from '@/lib/rate-limit'
 import { AI_MODELS } from '@/lib/ai/models'
@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
   }
 
   const result = streamText({
-    model: openai(AI_MODELS.text),
+    model: openaiModel('backstory', AI_MODELS.text),
     system: systemPrompt,
     messages: [{ role: 'user', content: userPrompt }],
   })

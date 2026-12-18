@@ -78,6 +78,8 @@
 | Open5E v2 endpoints use `key` not `slug` for resource identifiers | 2025-04 |
 | dnd5eapi.co uses `index` (kebab-case) for resource IDs, e.g., `fire-bolt`, `chain-mail` | 2025-04 |
 | All ElevenLabs/paid API routes MUST require auth to prevent cost abuse | 2025-04 |
+| **Usage tracking:** never construct `new OpenAI(...)` or import `openai` from `@ai-sdk/openai` directly — use `openaiClient(feature)` / `openaiModel(feature, id)` / `trackedOpenAIFetch(feature)` from `lib/usage/openai.ts` so calls appear on `/admin/usage`. Other paid vendors log via `recordUsage()` (`lib/usage/record.ts`); prices live in `lib/usage/pricing.ts` | 2026-12 |
+| Chat Completions streams only report token usage with `stream_options: { include_usage: true }`; AI SDK (Responses API) streams include it automatically | 2026-12 |
 | Combat tracker is stateless server-side — client passes full `combat_state` each request | 2025-04 |
 | `DndCondition` type does NOT include 'exhaustion' — it's tracked via `CharacterStatus.exhaustion_level` | 2025-04 |
 | All AI endpoints (analyze, refine, voice) MUST have auth checks to prevent OpenAI cost abuse | 2025-01 |

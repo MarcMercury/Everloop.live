@@ -15,6 +15,8 @@ import type {
   MeshyMultiImageTo3DTask,
   MeshyRetextureTask,
 } from '@/types/meshy'
+import { meshyCredits, MESHY_USD_PER_CREDIT, type MeshyTaskKind } from '@/lib/usage/pricing'
+import { recordUsage } from '@/lib/usage/record'
 
 const API_BASE = 'https://api.meshy.ai/openapi'
 
@@ -47,26 +49,51 @@ async function meshyFetch<T>(
   return res.json()
 }
 
+/** POST a new Meshy task and log its credit cost to the Usage dashboard. */
+async function createTask(
+  kind: MeshyTaskKind,
+  endpoint: string,
+  input: { ai_model?: string; model_type?: string; should_texture?: boolean },
+): Promise<string> {
+  try {
+    const data = await meshyFetch<{ result: string }>(endpoint, {
+      method: 'POST',
+      body: JSON.stringify(input),
+    })
+    const credits = meshyCredits(kind, input)
+    recordUsage({
+      provider: 'meshy',
+      feature: kind,
+      model: input.ai_model ?? 'latest',
+      units: credits,
+      unitType: 'credits',
+      costUsd: credits * MESHY_USD_PER_CREDIT,
+    })
+    return data.result
+  } catch (err) {
+    recordUsage({ provider: 'meshy', feature: kind, model: input.ai_model ?? 'latest', ok: false })
+    throw err
+  }
+}
+
+/** Remaining Meshy credits on the account. */
+export async function getMeshyBalance(): Promise<number> {
+  const data = await meshyFetch<{ balance: number }>('/v1/balance', { cache: 'no-store' })
+  return data.balance
+}
+
 // ─── Text to 3D ─────────────────────────────────────────
 
 export async function createTextTo3DPreview(
   input: TextTo3DPreviewRequest
 ): Promise<string> {
-  const data = await meshyFetch<{ result: string }>('/v2/text-to-3d', {
-    method: 'POST',
-    body: JSON.stringify(input),
-  })
-  return data.result
+  return createTask('text-to-3d-preview', '/v2/text-to-3d', input)
 }
 
 export async function createTextTo3DRefine(
   input: TextTo3DRefineRequest
 ): Promise<string> {
-  const data = await meshyFetch<{ result: string }>('/v2/text-to-3d', {
-    method: 'POST',
-    body: JSON.stringify(input),
-  })
-  return data.result
+  return createTask('text-to-3d-refine', '/v2/text-to-3d', input)
 }
 
 export async function getTextTo3DTask(
@@ -80,11 +107,7 @@ export async function getTextTo3DTask(
 export async function createImageTo3D(
   input: ImageTo3DRequest
 ): Promise<string> {
-  const data = await meshyFetch<{ result: string }>('/v1/image-to-3d', {
-    method: 'POST',
-    body: JSON.stringify(input),
-  })
-  return data.result
+  return createTask('image-to-3d', '/v1/image-to-3d', input)
 }
 
 export async function getImageTo3DTask(
@@ -98,11 +121,7 @@ export async function getImageTo3DTask(
 export async function createMultiImageTo3D(
   input: MultiImageTo3DRequest
 ): Promise<string> {
-  const data = await meshyFetch<{ result: string }>(
-    '/v1/multi-image-to-3d',
-    { method: 'POST', body: JSON.stringify(input) }
-  )
-  return data.result
+  return createTask('multi-image-to-3d', '/v1/multi-image-to-3d', input)
 }
 
 export async function getMultiImageTo3DTask(
@@ -118,11 +137,7 @@ export async function getMultiImageTo3DTask(
 export async function createRetexture(
   input: RetextureRequest
 ): Promise<string> {
-  const data = await meshyFetch<{ result: string }>('/v1/retexture', {
-    method: 'POST',
-    body: JSON.stringify(input),
-  })
-  return data.result
+  return createTask('retexture', '/v1/retexture', input)
 }
 
 export async function getRetextureTask(

@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
-import { openai } from '@ai-sdk/openai'
+import { openaiModel } from '@/lib/usage/openai'
 import { generateText } from 'ai'
 import { rateLimitResponse } from '@/lib/rate-limit'
 import { AI_MODELS } from '@/lib/ai/models'
@@ -212,7 +212,7 @@ Use the Hook beat as the opening, weave through Scenes and Encounters, present C
 
   try {
     const result = await generateText({
-      model: openai(AI_MODELS.text),
+      model: openaiModel('narrate', AI_MODELS.text),
       system: systemPrompt,
       messages,
     })

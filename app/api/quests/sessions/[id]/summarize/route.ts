@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { rateLimitResponse } from '@/lib/rate-limit'
 import { AI_MODELS } from '@/lib/ai/models'
+import { trackedOpenAIFetch } from '@/lib/usage/openai'
 
 export const runtime = 'nodejs'
 export const maxDuration = 60
@@ -65,7 +66,7 @@ export async function POST(_req: NextRequest, context: { params: Promise<{ id: s
   const prompt = `You are the Everloop's chronicler. Write a concise, evocative 2-4 paragraph prose summary of this D&D session for the campaign journal. Highlight key character actions, dramatic rolls, and any narrative consequences. Tone: contemplative, high-function, elegant. Do not invent events.\n\nSession: ${s.title ?? `#${s.session_number}`} of "${(quest as { title: string }).title}"\n\n--- TRANSCRIPT ---\n${transcript}\n--- END ---`
 
   try {
-    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    const res = await trackedOpenAIFetch('session-summary')('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

@@ -1,4 +1,5 @@
 import 'server-only'
+import { recordUsage } from '@/lib/usage/record'
 
 /**
  * Transactional email via the Resend REST API (domain everloop.live is already
@@ -28,6 +29,7 @@ export async function sendEmail(input: SendEmailInput): Promise<{ ok: boolean; e
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ from: FROM, to: [input.to], subject: input.subject, html: input.html, text: input.text }),
     })
+    recordUsage({ provider: 'resend', feature: 'email', units: 1, unitType: 'emails', ok: res.ok })
     if (!res.ok) {
       const body = await res.text()
       console.error('[email] Resend error', res.status, body.slice(0, 300))

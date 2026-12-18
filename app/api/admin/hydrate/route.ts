@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient, createAdminClient } from '@/lib/supabase/server'
-import OpenAI from 'openai'
+import { openaiClient } from '@/lib/usage/openai'
 import { AI_MODELS } from '@/lib/ai/models'
 
 /**
@@ -20,9 +20,7 @@ export async function POST() {
     }
     
     // Initialize OpenAI client inside the function to avoid build-time errors
-    const openai = new OpenAI({
-      apiKey: process.env.OPENAI_API_KEY,
-    })
+    const openai = openaiClient('entity-embedding')
     
     const supabase = await createClient()
     const adminClient = createAdminClient()
