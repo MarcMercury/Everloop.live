@@ -1,37 +1,6 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
-import { type Json, type StoryScope } from '@/types/database'
-
-export interface SubmitStoryResult {
-  success: boolean
-  error?: string
-  storyId?: string
-}
-
-export async function submitStory(
-  title: string,
-  content: Json
-): Promise<SubmitStoryResult> {
-  return { success: false, error: 'The writing studio has been retired.' }
-}
-
-export async function saveDraft(
-  title: string,
-  content: Json,
-  storyId?: string
-): Promise<SubmitStoryResult> {
-  return { success: false, error: 'The writing studio has been retired.' }
-}
-
-// =============================================================================
-// SUBMIT EXISTING STORY BY ID
-// Submits an existing draft story for review
-// =============================================================================
-
-export async function submitStoryById(storyId: string): Promise<SubmitStoryResult> {
-  return { success: false, error: 'The writing studio has been retired.' }
-}
 
 /**
  * Delete a story (only drafts or rejected stories owned by the user)
@@ -88,23 +57,4 @@ export async function deleteStory(storyId: string): Promise<{ success: boolean; 
   }
   
   return { success: true }
-}
-
-// =============================================================================
-// CREATE DRAFT STORY
-// Creates a new empty draft story with the specified scope
-// =============================================================================
-
-export interface CreateDraftResult {
-  success: boolean
-  error?: string
-  storyId?: string
-}
-
-export async function createDraftStory(
-  scope: StoryScope,
-  templateTitle?: string,
-  templateContent?: Json
-): Promise<CreateDraftResult> {
-  return { success: false, error: 'The writing studio has been retired.' }
 }

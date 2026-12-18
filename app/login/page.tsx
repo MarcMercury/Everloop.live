@@ -32,11 +32,13 @@ function LoginPageContent() {
   
   // Check for redirect message
   const redirected = searchParams.get('redirected')
+  const next = searchParams.get('next')
   
   const handleLogin = async (formData: FormData) => {
     setError(null)
     setSuccess(null)
     
+    if (next) formData.set('next', next)
     startTransition(async () => {
       const result = await login(formData)
       if (!result.success) {

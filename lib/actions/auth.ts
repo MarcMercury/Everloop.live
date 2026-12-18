@@ -4,6 +4,14 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
 
+function safeNextPath(value: FormDataEntryValue | null): string {
+  // Only same-origin relative paths; blocks protocol-relative and backslash tricks.
+  if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) {
+    return '/dashboard'
+  }
+  return value
+}
+
 export interface AuthResult {
   success: boolean
   error?: string
@@ -96,7 +104,7 @@ export async function login(formData: FormData): Promise<AuthResult> {
     }
   }
   
-  redirect('/dashboard')
+  redirect(safeNextPath(formData.get('next')))
 }
 
 export async function signup(formData: FormData): Promise<AuthResult> {

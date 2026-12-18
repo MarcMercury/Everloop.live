@@ -129,8 +129,8 @@ export async function approveStory(storyId: string, reviewNotes?: string) {
 
 /**
  * Send a story back to the author for revisions. Sets status to
- * `revision_requested` and records the reviewer's feedback. The
- * author can then edit and resubmit via submitStoryById().
+ * `revision_requested` and records the reviewer's feedback. The public
+ * writing studio is retired, so authors can read the feedback but not resubmit.
  */
 export async function requestRevisionStory(storyId: string, feedback: string) {
   const gate = await gateAdmin()

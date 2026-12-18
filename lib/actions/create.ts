@@ -366,11 +366,6 @@ export async function saveEntity(input: SaveEntityInput): Promise<{
   }
 }
 
-// Keep stale clients from submitting quest creations to the canon queue.
-export async function submitEntityForCanon(_entityId: string) {
-  return { success: false, error: 'Quest creations stay in your roster.' }
-}
-
 /**
  * Delete a user-created entity
  * Users can delete their own draft or proposed entities

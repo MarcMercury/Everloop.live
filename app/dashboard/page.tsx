@@ -16,6 +16,7 @@ import {
 import { GAME_MODE_INFO } from '@/types/quest'
 import type { GameMode } from '@/types/quest'
 import type { PlayerCharacter } from '@/types/player-character'
+import { DeleteStoryButton } from './delete-story-button'
 
 type SupabaseServerClient = Awaited<ReturnType<typeof createClient>>
 
@@ -81,6 +82,35 @@ async function getUserCharacters(supabase: SupabaseServerClient, userId: string)
     .order('updated_at', { ascending: false })
 
   return (data ?? []) as unknown as Pick<PlayerCharacter, 'id' | 'name' | 'race' | 'class' | 'level' | 'current_hp' | 'max_hp' | 'armor_class' | 'is_active' | 'portrait_url' | 'theme_color' | 'campaign_name' | 'updated_at'>[]
+}
+
+interface LegacyStory {
+  id: string
+  title: string
+  slug: string
+  canon_status: string
+  word_count: number | null
+  updated_at: string
+}
+
+// The writing studio is retired; authors keep read access to what they wrote.
+async function getUserStories(supabase: SupabaseServerClient, userId: string) {
+  const { data } = await supabase
+    .from('stories')
+    .select('id, title, slug, canon_status, word_count, updated_at')
+    .eq('author_id', userId)
+    .order('updated_at', { ascending: false })
+  return (data ?? []) as unknown as LegacyStory[]
+}
+
+const STORY_STATUS_LABELS: Record<string, string> = {
+  draft: 'Draft',
+  submitted: 'Awaiting review',
+  under_review: 'Under review',
+  revision_requested: 'Revision requested',
+  approved: 'Published',
+  canonical: 'Published',
+  rejected: 'Not accepted',
 }
 
 function getStatusBadge(status: string) {
@@ -185,9 +215,10 @@ export default async function DashboardPage() {
   // Single shared client for all dashboard queries
   const supabase = await createClient()
   
-  const [campaigns, characters] = await Promise.all([
+  const [campaigns, characters, stories] = await Promise.all([
     getUserQuests(supabase, user.id),
     getUserCharacters(supabase, user.id),
+    getUserStories(supabase, user.id),
   ])
   
   const allQuests = [...campaigns.dmd, ...campaigns.played]
@@ -353,6 +384,36 @@ export default async function DashboardPage() {
           <Link className="text-gold" href="/roster">Quest roster</Link>
         </div>
         {playingContent}
+
+        {stories.length > 0 && (
+          <section className="mt-10">
+            <h2 className="text-xl font-serif text-parchment mb-1">My Stories</h2>
+            <p className="text-sm text-parchment-muted mb-4">
+              The writing studio is retired. Your earlier stories stay here, read-only.
+            </p>
+            <div className="space-y-2">
+              {stories.map((story) => {
+                const published = story.canon_status === 'canonical' || story.canon_status === 'approved'
+                const deletable = story.canon_status === 'draft' || story.canon_status === 'rejected'
+                return (
+                  <div key={story.id} className="flex items-center justify-between gap-4 p-3 rounded-lg bg-teal-rich/30 border border-gold/10">
+                    <div className="min-w-0">
+                      {published ? (
+                        <Link href={`/stories/${story.slug}`} className="font-serif text-parchment hover:text-gold truncate block">{story.title}</Link>
+                      ) : (
+                        <span className="font-serif text-parchment truncate block">{story.title}</span>
+                      )}
+                      <span className="text-xs text-parchment-muted">
+                        {STORY_STATUS_LABELS[story.canon_status] ?? story.canon_status} · {story.word_count ?? 0} words
+                      </span>
+                    </div>
+                    {deletable && <DeleteStoryButton storyId={story.id} storyTitle={story.title} />}
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        )}
       </div>
 
       {/* Footer */}

@@ -11,7 +11,7 @@ const monsterPurposes = [
     purpose: 'story',
     title: 'Narrative encounter',
     description:
-      'Create a narrative creature — a monster described through prose, atmosphere, and lore. This mirrors the creature creation wizard.',
+      'Create a narrative creature — a Drift-born horror described through prose, atmosphere, and lore. This mirrors the creature creation wizard.',
     icon: BookOpen,
     gradient: 'from-red-500/20 to-rose-900/20',
     borderColor: 'border-red-500/30 hover:border-red-500/60',
@@ -76,7 +76,7 @@ export default async function CreateMonsterPage({
               Edit <span className="text-red-400">Monster</span>
             </h1>
             <p className="text-parchment-muted">
-              Refine this monster. Its name, tagline, description, and image
+              Refine this Drift-born horror. Its name, tagline, description, and image
               are editable here; any campaign stat block stays intact.
             </p>
           </div>
