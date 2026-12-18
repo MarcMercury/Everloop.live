@@ -57,12 +57,11 @@ export default async function CreatorStudioPage() {
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-serif text-parchment mb-4">
-            Creator <span className="text-gold">Studio</span>
+            Quest <span className="text-gold">Workshop</span>
           </h1>
           <p className="text-parchment-muted text-lg max-w-2xl mx-auto">
             Craft your own characters, locations, creatures, and monsters with AI assistance. 
-            Everything you create exists in a world being drawn toward convergence — 
-            and what you build here is part of that pull.
+            <Link className="block text-gold mt-3" href="/quests/create">Open Quest Maker →</Link>
           </p>
         </div>
 

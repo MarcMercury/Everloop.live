@@ -217,7 +217,7 @@ export default async function EntityPage({ params }: EntityPageProps) {
             <nav className="flex items-center gap-6 text-sm">
               <Link href="/explore" className="text-gold">Archive</Link>
               <Link href="/stories" className="text-parchment-muted hover:text-parchment transition-colors">Stories</Link>
-              <Link href="/write" className="text-parchment-muted hover:text-parchment transition-colors">Write</Link>
+              <Link href="/missions" className="text-parchment-muted hover:text-parchment transition-colors">Missions</Link>
             </nav>
           </div>
         </div>
@@ -567,3 +567,4 @@ export default async function EntityPage({ params }: EntityPageProps) {
     </div>
   )
 }
+

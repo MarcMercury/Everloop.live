@@ -4,7 +4,7 @@ import { getUser, getProfile, getIsAdmin } from '@/lib/supabase/cached'
 import { signout } from '@/lib/actions/auth'
 import { Button } from '@/components/ui/button'
 import { NavDropdown } from '@/components/nav-dropdown'
-import { User, LogOut, BookOpen, LayoutDashboard, Palette, Shield, Library, Sparkles, Swords, Flame, Compass, Gamepad2, Map, PenLine, Search, Users, ScrollText } from 'lucide-react'
+import { User, LogOut, BookOpen, LayoutDashboard, Shield, Library, Sparkles, Swords, Flame, Compass, Gamepad2, Map, Search, Users, ScrollText } from 'lucide-react'
 
 export async function Navbar() {
   const user = await getUser()
@@ -14,7 +14,7 @@ export async function Navbar() {
   return (
     <nav className="sticky top-0 z-50 glass">
       <div className="max-w-7xl mx-auto px-6 py-3">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between flex-wrap gap-y-3">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
             <span className="text-xl font-serif tracking-tight">
@@ -24,20 +24,20 @@ export async function Navbar() {
           </Link>
           
           {/* Navigation Links */}
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-2 lg:gap-4 flex-wrap">
             <Link 
               href="/"
               className="flex items-center gap-2 text-sm text-parchment-muted hover:text-parchment transition-colors"
             >
               <Sparkles className="w-4 h-4" />
-              <span className="hidden sm:inline">Overview</span>
+              <span className="hidden lg:inline">World</span>
             </Link>
 
             {user ? (
               <>
                 {/* Explore — Map, Library & Archive */}
                 <NavDropdown
-                  label="Explore"
+                  label="Research"
                   icon={<Search className="w-4 h-4" />}
                   items={[
                     { href: '/map', label: 'Interactive Map', icon: <Map className="w-4 h-4" />, description: 'Explore the Everloop world' },
@@ -50,22 +50,15 @@ export async function Navbar() {
                   ]}
                 />
 
-                {/* Write — Create, Roster & Write */}
+                <Link href="/missions" aria-label="Play missions" className="flex items-center gap-2 text-gold">
+                  <Gamepad2 className="w-5 h-5" /><span className="hidden lg:inline">Missions</span>
+                </Link>
                 <NavDropdown
-                  label="Write"
-                  icon={<PenLine className="w-4 h-4" />}
+                  label="Quests"
+                  icon={<Compass className="w-4 h-4" />}
                   items={[
-                    { href: '/create', label: 'Create', icon: <Palette className="w-4 h-4" />, description: 'Build characters, locations & more' },
-                    { href: '/roster', label: 'Roster', icon: <Users className="w-4 h-4" />, description: 'Manage your creations' },
-                    { href: '/write', label: 'Write', icon: <PenLine className="w-4 h-4" />, description: 'Draft stories & chapters' },
-                  ]}
-                />
-
-                {/* Play — Player Deck & Quests (the Everloop is quest-based only) */}
-                <NavDropdown
-                  label="Play"
-                  icon={<Gamepad2 className="w-4 h-4" />}
-                  items={[
+                    { href: '/create', label: 'Quest Workshop', icon: <Users className="w-4 h-4" />, description: 'Build characters, monsters and places' },
+                    { href: '/roster', label: 'Roster', icon: <Users className="w-4 h-4" />, description: 'Your saved creations' },
                     { href: '/player-deck', label: 'Player Deck', icon: <Swords className="w-4 h-4" />, description: 'Your playable characters' },
                     { href: '/quests', label: 'Quests', icon: <Compass className="w-4 h-4" />, description: 'Build, run, or join independent quests' },
                     { href: '/quests/create', label: 'Build a Quest', icon: <Flame className="w-4 h-4" />, description: 'Open the Quest Builder' },
@@ -78,7 +71,7 @@ export async function Navbar() {
                   className="flex items-center gap-2 text-sm text-parchment-muted hover:text-parchment transition-colors"
                 >
                   <LayoutDashboard className="w-4 h-4" />
-                  <span className="hidden sm:inline">Dashboard</span>
+                  <span className="hidden lg:inline">Dashboard</span>
                 </Link>
                 
                 {/* Admin Link - only for admins/lorekeepers */}
@@ -86,7 +79,7 @@ export async function Navbar() {
                   <Link href="/admin">
                     <Button variant="outline" size="sm" className="gap-2 border-gold/50 bg-gold/10 text-gold hover:bg-gold/20">
                       <Shield className="w-4 h-4" />
-                      <span className="hidden sm:inline">Admin</span>
+                      <span className="hidden lg:inline">Admin</span>
                     </Button>
                   </Link>
                 )}
@@ -110,7 +103,7 @@ export async function Navbar() {
                         <User className="w-4 h-4 text-parchment-muted" />
                       </div>
                     )}
-                    <span className="hidden md:inline">
+                    <span className="hidden lg:inline">
                       {profile?.display_name || profile?.username || 'Profile'}
                     </span>
                   </Link>
@@ -124,7 +117,7 @@ export async function Navbar() {
                       className="text-parchment-muted hover:text-parchment hover:bg-teal-light/20"
                     >
                       <LogOut className="w-4 h-4" />
-                      <span className="hidden sm:inline ml-2">Sign Out</span>
+                      <span className="hidden lg:inline ml-2">Sign Out</span>
                     </Button>
                   </form>
                 </div>

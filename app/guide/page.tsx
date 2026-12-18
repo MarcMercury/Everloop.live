@@ -263,10 +263,10 @@ export default function GuidePage() {
                 Dive into the Archive
               </Button>
             </Link>
-            <Link href="/write">
+            <Link href="/missions">
               <Button variant="outline" size="lg" className="gap-2 w-full sm:w-auto border-gold/30 text-gold hover:bg-gold/10">
                 <Feather className="w-5 h-5" />
-                Start Creating Now
+                Play Missions
               </Button>
             </Link>
           </div>
@@ -286,3 +286,4 @@ export default function GuidePage() {
     </div>
   )
 }
+

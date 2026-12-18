@@ -378,70 +378,9 @@ export async function saveEntity(input: SaveEntityInput): Promise<{
   }
 }
 
-/**
- * Submit a draft entity for canon review
- * Changes status from 'draft' to 'proposed'
- */
-export async function submitEntityForCanon(entityId: string): Promise<{
-  success: boolean
-  error?: string
-}> {
-  try {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    
-    if (!user) {
-      return { success: false, error: 'You must be logged in to submit entities' }
-    }
-
-    // Type for entity check
-    type EntityCheck = {
-      id: string
-      status: string
-      created_by: string
-    }
-
-    // First verify the entity belongs to the user and is a draft
-    const { data: entity, error: fetchError } = await supabase
-      .from('canon_entities')
-      .select('id, status, created_by')
-      .eq('id', entityId)
-      .single() as { data: EntityCheck | null; error: Error | null }
-
-    if (fetchError || !entity) {
-      return { success: false, error: 'Entity not found' }
-    }
-
-    if (entity.created_by !== user.id) {
-      return { success: false, error: 'You can only submit your own entities' }
-    }
-
-    if (entity.status !== 'draft') {
-      return { success: false, error: 'Only draft entities can be submitted' }
-    }
-
-    // Update status to 'proposed' for admin review
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { error: updateError } = await (supabase as any)
-      .from('canon_entities')
-      .update({ status: 'proposed' })
-      .eq('id', entityId)
-      .eq('created_by', user.id)
-      .eq('status', 'draft')
-
-    if (updateError) {
-      console.error('Submit entity error:', updateError)
-      return { success: false, error: 'Failed to submit entity for review' }
-    }
-
-    revalidatePath('/roster')
-    revalidatePath('/admin/entities')
-
-    return { success: true }
-  } catch (error) {
-    console.error('Error submitting entity:', error)
-    return { success: false, error: 'Failed to submit entity. Please try again.' }
-  }
+// Keep stale clients from submitting quest creations to the canon queue.
+export async function submitEntityForCanon(_entityId: string) {
+  return { success: false, error: 'Quest creations stay in your roster.' }
 }
 
 /**

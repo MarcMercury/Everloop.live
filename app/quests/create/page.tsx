@@ -1265,11 +1265,23 @@ export default function CreateQuestPage() {
 
       <h1 className="text-4xl font-serif mb-2">
         <span className="text-parchment">Quest</span>{' '}
-        <span className="canon-text">Forge</span>
+        <span className="canon-text">Maker</span>
       </h1>
       <p className="text-parchment-muted mb-8">
         Design your experience step by step. Every setting shapes how the game plays.
       </p>
+
+      <details className="mb-6 border-y border-gold/20 py-3">
+        <summary className="cursor-pointer text-gold">Quest workshop · Characters, monsters &amp; locations</summary>
+        <p className="my-3 text-sm text-parchment-muted">Tools open in a new tab so your current setup stays here. Save creations to your roster or player deck.</p>
+        <div className="flex flex-wrap gap-4">
+          {[
+            ['Player character','/player-deck/create'], ['NPC','/create/character'],
+            ['Monster','/create/monster/quest'], ['Creature','/create/creature'],
+            ['Location','/create/location'], ['Roster','/roster'], ['Player deck','/player-deck'],
+          ].map(([label, href]) => <Link key={href} href={href} target="_blank" rel="noopener" className="text-sm text-gold hover:underline">{label} ↗</Link>)}
+        </div>
+      </details>
 
       {/* Step Indicator */}
       <div className="flex items-center gap-1 mb-8 overflow-x-auto pb-2">

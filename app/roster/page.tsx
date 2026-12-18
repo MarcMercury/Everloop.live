@@ -17,18 +17,19 @@ import {
   Scroll
 } from 'lucide-react'
 import { DeleteEntityButton } from './delete-entity-button'
-import { SubmitToCanonButton } from './submit-to-canon-button'
 import { RosterSearch } from './roster-search'
 
 const typeIcons: Record<string, typeof User> = {
   character: User,
   location: MapPin,
   creature: Sparkles,
+  monster: Swords,
 }
 
 const typeColors: Record<string, string> = {
   character: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
   location: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+  monster: 'bg-red-500/10 text-red-400 border-red-500/30',
   creature: 'bg-purple-500/10 text-purple-400 border-purple-500/30',
 }
 
@@ -68,7 +69,7 @@ async function getUserEntities(
     id: string
     name: string
     slug: string
-    type: 'character' | 'location' | 'creature'
+    type: 'character' | 'location' | 'creature' | 'monster'
     status: 'draft' | 'proposed' | 'canonical'
     description: string | null
     extended_lore: {
@@ -92,7 +93,7 @@ export default async function RosterPage({
   }
 
   const params = await searchParams
-  const typeFilter = params.type as 'character' | 'location' | 'creature' | undefined
+  const typeFilter = params.type as 'character' | 'location' | 'creature' | 'monster' | undefined
   const statusFilter = (params.status || 'all') as 'draft' | 'proposed' | 'canonical' | 'all'
   const searchQuery = (params.q || '').trim().toLowerCase()
 
@@ -116,6 +117,7 @@ export default async function RosterPage({
     all: allEntities.length,
     character: allEntities.filter(e => e.type === 'character').length,
     location: allEntities.filter(e => e.type === 'location').length,
+    monster: allEntities.filter(e => e.type === 'monster').length,
     creature: allEntities.filter(e => e.type === 'creature').length,
   }
 
@@ -136,7 +138,7 @@ export default async function RosterPage({
               My <span className="text-gold">Roster</span>
             </h1>
             <p className="text-parchment-muted">
-              Your private collection. Submit to Canon when ready for the world.
+              Your saved characters, monsters and locations for custom quests.
             </p>
           </div>
           <Link href="/create">
@@ -193,6 +195,16 @@ export default async function RosterPage({
               >
                 <Sparkles className="w-3 h-3 mr-1" />
                 Creatures ({typeCounts.creature})
+              </Button>
+            </Link>
+            <Link href={`/roster?type=monster&status=${statusFilter}`}>
+              <Button 
+                variant={typeFilter === 'monster' ? "default" : "outline"} 
+                size="sm"
+                className={typeFilter === 'monster' ? "" : "opacity-70"}
+              >
+                <Swords className="w-3 h-3 mr-1" />
+                Monsters ({typeCounts.monster})
               </Button>
             </Link>
           </div>
@@ -367,9 +379,6 @@ export default async function RosterPage({
                       
                       {/* Actions */}
                       <div className="flex flex-col gap-2 pt-2 border-t border-gold/10">
-                        {entity.status === 'draft' && (
-                          <SubmitToCanonButton entityId={entity.id} entityName={entity.name} />
-                        )}
                         {entity.status === 'proposed' && (
                           <p className="text-xs text-amber-400/70 text-center py-1">
                             Awaiting admin review

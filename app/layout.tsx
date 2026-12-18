@@ -24,24 +24,24 @@ const crimsonText = Crimson_Text({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Everloop — Canon Engine',
+    default: 'Everloop — Stories from the Fractured World',
     template: '%s | Everloop',
   },
-  description: 'A collaborative story universe where writers build within a living world — guided by AI, grounded in canon.',
-  keywords: ['collaborative writing', 'shared universe', 'storytelling', 'canon', 'fiction'],
+  description: 'Read canon, build custom quests and recover Shards across eight regions.',
+  keywords: ['fantasy RPG', 'shared universe', 'storytelling', 'canon', 'fiction'],
   authors: [{ name: 'Everloop' }],
   creator: 'Everloop',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     siteName: 'Everloop',
-    title: 'Everloop — Canon Engine',
-    description: 'A collaborative story universe where writers build within a living world.',
+    title: 'Everloop — Stories from the Fractured World',
+    description: 'Explore the world, build quests and play missions.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Everloop — Canon Engine',
-    description: 'A collaborative story universe where writers build within a living world.',
+    title: 'Everloop — Stories from the Fractured World',
+    description: 'Explore the world, build quests and play missions.',
   },
   robots: {
     index: true,

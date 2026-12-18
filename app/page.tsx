@@ -20,8 +20,12 @@ export default function Home() {
             <span className="canon-text">EVERLOOP</span>
           </h1>
           <p className="text-xl md:text-2xl font-serif text-parchment-muted">
-            Welcome to The Broken World
+            Stories from the Fractured World
           </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-5 items-center">
+            <Link href="/missions" className="btn-fantasy">Play Missions</Link>
+            <Link href="/quests/create" className="text-gold">Open Quest Maker →</Link>
+          </div>
         </div>
       </section>
 
@@ -66,53 +70,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Explore / Write / Play Tiles */}
-      <section className="relative z-10 py-16 px-6">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="story-card p-6 text-left space-y-3">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-teal-light/10 border border-teal-light/20 flex items-center justify-center text-lg">🌍</div>
-                <h3 className="text-xl font-serif text-parchment">Explore</h3>
-              </div>
-              <p className="text-sm text-parchment-dark leading-relaxed">
-                Dive into Everloop: uncover stories, study the lore, explore vast maps, and search for what the world has scattered across its regions.
-              </p>
-              <div className="space-y-1.5 pt-2 text-xs text-parchment-muted">
-                <Link href="/map" className="flex items-center gap-2 hover:text-parchment transition-colors"><span className="text-teal-light">✦</span> Interactive Map</Link>
-                <Link href="/stories" className="flex items-center gap-2 hover:text-parchment transition-colors"><span className="text-teal-light">✦</span> Library</Link>
-                <Link href="/explore" className="flex items-center gap-2 hover:text-parchment transition-colors"><span className="text-teal-light">✦</span> Archive</Link>
-              </div>
-            </div>
-            <div className="story-card p-6 text-left space-y-3">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center text-lg">✍️</div>
-                <h3 className="text-xl font-serif text-parchment">Write</h3>
-              </div>
-              <p className="text-sm text-parchment-dark leading-relaxed">
-                Expand the canon: create characters, locations, creatures, or full stories — every entry moves the world closer to something no one fully understands yet.
-              </p>
-              <div className="space-y-1.5 pt-2 text-xs text-parchment-muted">
-                <Link href="/create" className="flex items-center gap-2 hover:text-parchment transition-colors"><span className="text-gold">✦</span> Create</Link>
-                <Link href="/roster" className="flex items-center gap-2 hover:text-parchment transition-colors"><span className="text-gold">✦</span> Roster</Link>
-                <Link href="/write" className="flex items-center gap-2 hover:text-parchment transition-colors"><span className="text-gold">✦</span> Write</Link>
-              </div>
-            </div>
-            <div className="story-card p-6 text-left space-y-3">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-lg">⚔️</div>
-                <h3 className="text-xl font-serif text-parchment">Play</h3>
-              </div>
-              <p className="text-sm text-parchment-dark leading-relaxed">
-                Build and experience: craft playable characters, quests, and campaigns — every path through the Everloop bends toward what was broken and what might yet be found.
-              </p>
-              <div className="space-y-1.5 pt-2 text-xs text-parchment-muted">
-                <Link href="/player-deck" className="flex items-center gap-2 hover:text-parchment transition-colors"><span className="text-purple-400">✦</span> Player Deck</Link>
-                <Link href="/quests" className="flex items-center gap-2 hover:text-parchment transition-colors"><span className="text-purple-400">✦</span> Quests</Link>
-              </div>
-            </div>
-          </div>
-        </div>
+      <section className="relative z-10 px-6 pb-8 max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {([
+          ['World', 'Learn why the Anchors broke and how the Fray changes the land.', [['World guide','/guide'], ['Interactive map','/map']]],
+          ['Research', 'Read canon stories and trace their people, places and creatures.', [['Canon library','/stories'], ['Archive','/explore'], ['Reader’s guide','/readers-guide']]],
+          ['Quests', 'Design an adventure for your table or join a running quest.', [['Quest Maker','/quests/create'], ['My quests','/quests'], ['Characters & monsters','/create']]],
+          ['Missions', 'Follow eight travelers through the Fray. Recover their Shards and bring them together.', [['Play solo','/missions']]],
+        ] as const).map(([title, intro, links]) => (
+          <article key={title} className="story-card p-6">
+            <h2 className="text-2xl font-serif text-gold">{title}</h2>
+            <p className="my-4 text-sm text-parchment-muted">{intro}</p>
+            {links.map(([label, href]) => <Link key={href} href={href} className="block py-1 text-sm hover:text-gold">✦ {label}</Link>)}
+          </article>
+        ))}
       </section>
 
       {/* Brief Intro Text */}
@@ -229,8 +199,8 @@ export default function Home() {
             <Link href="/about" className="hover:text-gold transition-colors">
               About
             </Link>
-            <Link href="/guidelines" className="hover:text-gold transition-colors">
-              Guidelines
+            <Link href="/guide" className="hover:text-gold transition-colors">
+              World Guide
             </Link>
           </nav>
         </div>

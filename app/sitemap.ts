@@ -18,7 +18,6 @@ const STATIC_ROUTES = [
   '/map',
   '/about',
   '/guide',
-  '/guidelines',
   '/readers-guide',
   '/players-guide',
 ]
