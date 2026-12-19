@@ -264,7 +264,7 @@ export function DriftVista({ src, alt, width, height, className = '' }: DriftVis
         src={src}
         alt={alt}
         fill
-        sizes="(min-width: 1600px) 1600px, 100vw"
+        sizes="(min-width: 1200px) 1152px, 100vw"
         className="object-cover scale-[1.03]"
         priority
       />

@@ -31,7 +31,7 @@ export default function Home() {
 
       {/* Structure Image */}
       <section className="relative z-10 px-3 md:px-6 pb-16">
-        <div className="max-w-[1600px] mx-auto">
+        <div className="max-w-6xl mx-auto">
           <div className="relative rounded-xl overflow-hidden border border-gold/20 shadow-[0_0_120px_-20px_rgba(147,51,234,0.3)]">
             <DriftVista
               src={assetUrl('/Maps/New Structure Map.png')}

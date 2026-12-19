@@ -7,7 +7,7 @@
   - Ken Burns camera (zoom 1.03 → 1.16 over a 56 s cycle, wandering focus).
   - Domain-warped fbm flow that displaces only dark areas (mask = blurred luminance via `textureLod` on mipmaps), strongest at the bottom/rim — the painted labels, Anchors, Pattern and disc stay crisp.
   - Violet/teal mist (screen blend), highlight shimmer/sparkle, violet Fray flicker, vignette.
-- `app/page.tsx` — frame widened to `max-w-[1600px]`, native 3:2 aspect (no more 16:9 crop).
+- `app/page.tsx` — frame widened to `max-w-6xl` (matches the card grid), native 3:2 aspect (no more 16:9 crop).
 
 ## Decisions
 - Raw WebGL2 rather than three.js: one fullscreen triangle, no extra bundle weight.
