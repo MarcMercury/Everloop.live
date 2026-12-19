@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { Card } from '@/components/ui/card'
-import { Wand2, Skull, Sword, Sparkles, BookOpen, FlaskConical, Hammer } from 'lucide-react'
+import { Wand2, Skull, Sword, Sparkles, BookOpen, FlaskConical } from 'lucide-react'
 
 export const metadata = { title: 'Compendium Library' }
 
@@ -44,14 +44,6 @@ const SECTIONS = [
     description: 'Every condition, action, and combat rule for fast in-play lookups.',
     color: 'text-emerald-300',
     bg: 'from-emerald-500/10 to-emerald-500/0',
-  },
-  {
-    href: '/library/homebrew',
-    icon: Hammer,
-    title: 'Homebrew Workshop',
-    description: 'Publish custom species, items, and creatures into the Everloop canon.',
-    color: 'text-gold',
-    bg: 'from-gold/10 to-gold/0',
   },
 ]
 
