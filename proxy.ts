@@ -60,7 +60,7 @@ export async function proxy(request: NextRequest) {
     '/map',        // 3D world map
     '/about',      // About page
     '/guide',      // World lore guide
-    '/guidelines', // Writing guidelines
+    '/guidelines', // Redirects to the World Guide
     '/profile',    // Public author profiles
     '/readers-guide',  // Reader's guide
     '/players-guide',  // Player's guide

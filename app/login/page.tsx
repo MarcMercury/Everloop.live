@@ -32,7 +32,8 @@ function LoginPageContent() {
   
   // Check for redirect message
   const redirected = searchParams.get('redirected')
-  const next = searchParams.get('next')
+  // The proxy sends logged-out users here with ?redirect=<path>; older links use ?next=.
+  const next = searchParams.get('redirect') ?? searchParams.get('next')
   
   const handleLogin = async (formData: FormData) => {
     setError(null)

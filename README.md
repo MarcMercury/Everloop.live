@@ -5,7 +5,7 @@ Stories from the Fractured World
 - **World** — Learn the setting and explore the interactive map.
 - **Research** — Read published stories and browse the canon archive.
 - **Quests** — Build and run custom adventures. Quest Maker opens the existing character, creature, location and monster tools in separate tabs so the setup stays open.
-- **Missions** — Play The Eight Fares at /missions. Each account has one local save per browser. The eight protagonists, route overlays and two Shards per region belong to this campaign only.
+- **Missions** — *The Eight Fares* at /missions: a solo RPG across the eight regions. Each region has its own traveler (or one of your Player Deck characters); you explore the real region maps, talk to people, gather clues, solve visual puzzles, survive the Fray and Drift-born monsters, and follow the pull of the Shards — 88 in all, roughly one in-world day each, with endless Resonance puzzles after every claim. Saves are server-side (`mission_saves`) and follow your account across devices. See `docs/agents/tasks/missions-v2.md`.
 
 The public writing studio is retired. Old drafts and published stories remain in storage.
 
@@ -32,5 +32,6 @@ npm install
 npm run dev       # Start dev server
 npm run build     # Production build
 npm run lint      # ESLint
+npm test          # Vitest (includes Missions content validation + autoplay of every playable Shard arc)
 ```
 

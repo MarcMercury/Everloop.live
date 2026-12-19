@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/admin', '/dashboard', '/write', '/settings', '/quests', '/player-deck', '/roster', '/create', '/auth', '/welcome'],
+      disallow: ['/api/', '/admin', '/dashboard', '/write', '/settings', '/quests', '/missions', '/player-deck', '/roster', '/create', '/auth', '/welcome'],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   }

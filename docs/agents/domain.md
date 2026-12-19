@@ -411,3 +411,13 @@ table-side mechanics the Quest Builder now supports natively. These are
 (`SceneLivePlay`). Scene callbacks reference scenes by `metadata.slug`,
 not UUID.
 
+
+## Missions — The Eight Fares (solo RPG)
+
+Missions is a game mode, not canon: nothing a player does there is written into the Archive. Its content still obeys every lore rule above.
+
+- **Eight travelers, one per region** (canon protagonists in `lib/missions/content/<region>.ts`): Nera Vell (Bellroot), Iven Sarro (Luminous), Sela Korr (Ashen Spine), Orren Tal (Drowned Reach), Tavi Wren (Glass Expanse), Lio Vantry (Virelay), Bren Halloway (Varnhalt), Asha Tovin (Deyune). A ferry in Drelmere arrives "with eight fares and no passengers"; the travelers' roads slowly converge.
+- **88 Shards across the campaign** (count varies per region). This is the campaign's own scope — the canon doctrine that each region holds an *unknown* number of Shards still stands.
+- Every Shard arc resolves through one of the five Shard Narrative Patterns (`ShardArc.pattern`).
+- Monsters in Missions are always Drift-born or Drift-corrupted (or people); each encounter explains why reality broke there.
+- The Bell Tree is a Shard (Story 1); Missions approaches it only in Bellroot's final arc and must not contradict the story.

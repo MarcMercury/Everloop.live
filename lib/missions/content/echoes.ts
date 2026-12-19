@@ -1,0 +1,48 @@
+// Resonance echoes: what an endless Shard puzzle gives back. Two halves combine
+// into hundreds of distinct fragments; none of them explain the Convergence.
+
+export const ECHO_OPENINGS = [
+  'You hear a bell that has not been cast yet.',
+  'For a breath, the Shard is warm as a hand.',
+  'A road you have never walked remembers your weight.',
+  'Somewhere, an Anchor tries to stand up.',
+  'The Pattern shows a seam stitched in a hurry.',
+  'A voice counts backwards from a number too large to say.',
+  'The Fold leans close, like someone reading over your shoulder.',
+  'Every Shard you have touched turns toward the same horizon.',
+  'The Drift is quiet, the way a held breath is quiet.',
+  'Light passes through the Shard and comes out older.',
+  'A First Map flickers in the grain of the stone.',
+  'Your shadow arrives a moment after you do.',
+  'The air tastes of river water and struck iron.',
+  'A door that was never built swings shut.',
+  'Something on the far side of the Fray says your name correctly.',
+  'You feel the eight fares settle into one ledger.',
+  'The Shard hums a single held note.',
+  'A thread of the Pattern hangs loose, then is gathered up.',
+  'Two places you have stood are, briefly, the same place.',
+  'You remember a crossing you have not made yet.',
+]
+
+export const ECHO_CLOSINGS = [
+  'It is gone before you can name it.',
+  'It leaves a taste like the end of a song.',
+  'The others feel it too, wherever they are.',
+  'You write it down. The ink dries in a different order.',
+  'The pull grows a hair stronger.',
+  'A Vaultkeeper would call it a warning. A Dreamer would call it an invitation.',
+  'No one in the nearest town will believe you.',
+  'The ferry bell in Drelmere answers once.',
+  'Your hands shake for an hour afterward.',
+  'It is enough to keep walking.',
+  'It points nowhere and everywhere at once.',
+  'You understand a little less than before, and are glad of it.',
+  'Something in the Drift turns away, disappointed.',
+  'It smells, inexplicably, of bread.',
+  'The Shard is heavier now, though it weighs the same.',
+  'You are certain this has happened before.',
+  'The Fray along the horizon dims, then flares.',
+  'Every bell within a mile rings once, very softly.',
+  'You will dream of it tonight.',
+  'It does not happen again. Not yet.',
+]

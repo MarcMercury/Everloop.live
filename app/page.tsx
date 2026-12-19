@@ -75,7 +75,7 @@ export default function Home() {
           ['World', 'Learn why the Anchors broke and how the Fray changes the land.', [['World guide','/guide'], ['Interactive map','/map']]],
           ['Research', 'Read canon stories and trace their people, places and creatures.', [['Canon library','/stories'], ['Archive','/explore'], ['Reader’s guide','/readers-guide']]],
           ['Quests', 'Design an adventure for your table or join a running quest.', [['Quest Maker','/quests/create'], ['My quests','/quests'], ['Characters & monsters','/create']]],
-          ['Missions', 'Follow eight travelers through the Fray. Recover their Shards and bring them together.', [['Play solo','/missions']]],
+          ['Missions', 'Walk eight travelers through their regions. Follow the pull of the Shards — and find each other.', [['Play The Eight Fares','/missions']]],
         ] as const).map(([title, intro, links]) => (
           <article key={title} className="story-card p-6">
             <h2 className="text-2xl font-serif text-gold">{title}</h2>
