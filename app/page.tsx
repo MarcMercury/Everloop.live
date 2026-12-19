@@ -1,7 +1,7 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { Headphones, BookOpen, ScrollText } from 'lucide-react'
 import { assetUrl } from '@/lib/assets'
+import { DriftVista } from '@/components/drift-vista'
 
 export default function Home() {
   return (
@@ -30,17 +30,16 @@ export default function Home() {
       </section>
 
       {/* Structure Image */}
-      <section className="relative z-10 px-6 pb-16">
-        <div className="max-w-4xl mx-auto">
-          <div className="relative w-full aspect-video rounded-lg overflow-hidden border border-gold/20 shadow-2xl shadow-gold/10">
-            <Image
+      <section className="relative z-10 px-3 md:px-6 pb-16">
+        <div className="max-w-[1600px] mx-auto">
+          <div className="relative rounded-xl overflow-hidden border border-gold/20 shadow-[0_0_120px_-20px_rgba(147,51,234,0.3)]">
+            <DriftVista
               src={assetUrl('/Maps/New Structure Map.png')}
               alt="Structure of the Everloop"
-              fill
-              className="object-cover"
-              priority
+              width={2528}
+              height={1684}
             />
-            <div className="absolute inset-0 bg-linear-to-t from-teal-deep/60 via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-teal-deep/40 via-transparent to-transparent" />
           </div>
         </div>
       </section>
