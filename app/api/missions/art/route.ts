@@ -31,7 +31,7 @@ export async function POST(request: Request) {
   if (!(await claimMedia(key, 'art'))) return NextResponse.json({ pending: true }, { status: 202 })
 
   try {
-    const image = await generateImage({ prompt, size: 1024, quality: 'medium' })
+    const image = await generateImage({ prompt, size: 1024, quality: 'medium', feature: 'mission-art' })
     const url = await uploadMedia(storagePath(`art:${key}`, image.contentType === 'image/png' ? 'png' : 'jpg'), image.buffer, image.contentType)
     await finishMedia(key, { status: 'ready', url, meta: { provider: image.provider } })
     return NextResponse.json({ url })

@@ -1,5 +1,4 @@
 import { createHash } from 'node:crypto'
-import { openai } from '@ai-sdk/openai'
 import { generateText } from 'ai'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
@@ -11,6 +10,7 @@ import { CAMPAIGNS, INDEX } from '@/lib/missions/content'
 import { missionAdmin } from '@/lib/missions/media'
 import { loadSave } from '@/lib/missions/saves'
 import { rateLimitResponse } from '@/lib/rate-limit'
+import { openaiModel } from '@/lib/usage/openai'
 import { createClient } from '@/lib/supabase/server'
 
 export const maxDuration = 60
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
     .join('\n\n')
 
   try {
-    const { text } = await generateText({ model: openai(AI_MODELS.text), system, prompt: parsed.data.question, maxOutputTokens: 220 })
+    const { text } = await generateText({ model: openaiModel('mission-npc-ask', AI_MODELS.text), system, prompt: parsed.data.question, maxOutputTokens: 220 })
     const answer = text.trim()
     const key = `ask:${createHash('sha1').update(`${npc.id}|${answer}`).digest('hex').slice(0, 20)}`
     await missionAdmin()
