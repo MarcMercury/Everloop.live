@@ -4,7 +4,7 @@ import { getUser, getProfile, getIsAdmin } from '@/lib/supabase/cached'
 import { signout } from '@/lib/actions/auth'
 import { Button } from '@/components/ui/button'
 import { NavDropdown } from '@/components/nav-dropdown'
-import { User, LogOut, BookOpen, LayoutDashboard, Shield, Library, Sparkles, Swords, Flame, Compass, Gamepad2, Map, Search, Users, ScrollText } from 'lucide-react'
+import { User, LogOut, BookOpen, LayoutDashboard, Shield, Library, Sparkles, Swords, Compass, Hammer, Plus, Gamepad2, Map, Search, Users, ScrollText } from 'lucide-react'
 
 export async function Navbar() {
   const user = await getUser()
@@ -57,12 +57,12 @@ export async function Navbar() {
                   label="Quests"
                   icon={<Compass className="w-4 h-4" />}
                   items={[
-                    { href: '/create', label: 'Quest Workshop', icon: <Users className="w-4 h-4" />, description: 'Build characters, monsters and places' },
-                    { href: '/roster', label: 'Roster', icon: <Users className="w-4 h-4" />, description: 'Your saved creations' },
-                    { href: '/player-deck', label: 'Player Deck', icon: <Swords className="w-4 h-4" />, description: 'Your playable characters' },
-                    { href: '/quests', label: 'Quests', icon: <Compass className="w-4 h-4" />, description: 'Build, run, or join independent quests' },
-                    { href: '/quests/create', label: 'Build a Quest', icon: <Flame className="w-4 h-4" />, description: 'Open the Quest Builder' },
-                    { href: '/players-guide', label: "Player's Guide", icon: <BookOpen className="w-4 h-4" />, description: 'What players need to know' },
+                    { section: '1 · Learn', href: '/players-guide', label: "Player's Guide", icon: <BookOpen className="w-4 h-4" />, description: 'Start here — how the world and play work' },
+                    { section: '2 · Create', href: '/create', label: 'Character & World Workshop', icon: <Hammer className="w-4 h-4" />, description: 'Make characters, creatures, monsters & places' },
+                    { section: '2 · Create', href: '/roster', label: 'My Creations', icon: <Users className="w-4 h-4" />, description: 'Everything you have made (Roster)' },
+                    { section: '2 · Create', href: '/player-deck', label: 'Player Deck', icon: <Swords className="w-4 h-4" />, description: 'Your heroes, ready to bring into a quest' },
+                    { section: '3 · Play', href: '/quests', label: 'Find & Join Quests', icon: <Compass className="w-4 h-4" />, description: 'Browse open quests or continue your own' },
+                    { section: '3 · Play', href: '/quests/create', label: 'Create a New Quest', icon: <Plus className="w-4 h-4" />, description: 'Design a quest and run it as the DM' },
                   ]}
                 />
 

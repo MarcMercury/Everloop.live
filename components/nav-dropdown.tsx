@@ -10,6 +10,8 @@ interface NavDropdownItem {
   label: string
   icon: React.ReactNode
   description?: string
+  /** Optional group heading; a header renders whenever this changes between items. */
+  section?: string
 }
 
 interface NavDropdownProps {
@@ -82,9 +84,19 @@ export function NavDropdown({ label, icon, items }: NavDropdownProps) {
       {open && (
         <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50">
           <div className="min-w-[220px] rounded-lg border border-gold/20 bg-teal-deep/95 backdrop-blur-md shadow-xl shadow-black/30 p-1.5">
-            {items.map((item) => (
+            {items.map((item, i) => (
+              <React.Fragment key={item.href}>
+              {item.section && item.section !== items[i - 1]?.section && (
+                <div
+                  className={cn(
+                    'px-3 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold/70',
+                    i > 0 && 'mt-1 border-t border-gold/10 pt-3'
+                  )}
+                >
+                  {item.section}
+                </div>
+              )}
               <Link
-                key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-parchment-muted hover:text-parchment hover:bg-teal-light/20 transition-colors group"
@@ -99,6 +111,7 @@ export function NavDropdown({ label, icon, items }: NavDropdownProps) {
                   )}
                 </div>
               </Link>
+              </React.Fragment>
             ))}
           </div>
         </div>
