@@ -31,7 +31,8 @@ export function getPlaces(region: RegionId): Place[] {
   const hit = cache.get(region)
   if (hit) return hit
   const directory = WORLD_LOCATIONS.find((r) => r.id === region)
-  const labels = [...(REGION_MAP_LABELS[region] ?? []), ...(EXTRA_PLACES[region] ?? [])]
+  // Missions' own positions win: its puzzles and discovery graph are tuned to them.
+  const labels = [...(EXTRA_PLACES[region] ?? []), ...(REGION_MAP_LABELS[region] ?? [])]
   const places: Place[] = []
   for (const category of directory?.categories ?? []) {
     for (const name of category.items) {

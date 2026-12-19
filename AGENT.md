@@ -129,6 +129,7 @@ git push           # Deploy to Vercel (main → production)
 npm run env:sync   # Pull .env.local from Vercel + verify Supabase, report pending migrations
 npm run db:check   # Verify Supabase connection only
 npm run db:migrate -- supabase/migrations/<file>.sql   # Apply via Management API (needs SUPABASE_ACCESS_TOKEN)
+npm run map:build -- tiles   # Rebuild /map deep-zoom tiles (upscale | tiles | all; see scripts/build-world-map.mjs)
 ```
 
 ---

@@ -52,7 +52,8 @@ supabase/.temp
 # Misc
 *.log
 .cache/
-scripts/
+scripts/*
+!scripts/build-world-map.mjs
 
 # Large binary files
 public/DandDStuff/*.png

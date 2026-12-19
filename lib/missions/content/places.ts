@@ -2,7 +2,8 @@ import type { MapLabel } from '@/lib/data/map-labels'
 import type { RegionId } from '@/lib/data/regions'
 
 // Map positions (percent of the region map image; x left→right, z top→bottom)
-// for directory locations that have no entry in lib/data/map-labels.ts.
+// for directory locations. These take precedence over lib/data/map-labels.ts
+// (the world/regional map labels) so mission routing stays stable.
 // Placed by reading each region map so towns sit on land, ports on coasts, etc.
 export const EXTRA_PLACES: Partial<Record<RegionId, MapLabel[]>> = {
   deyune: [

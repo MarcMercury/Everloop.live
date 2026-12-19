@@ -209,7 +209,7 @@ export default function RegionMapClient({ region }: RegionMapClientProps) {
       {/* Back navigation */}
       <div className="absolute top-4 left-4 z-20">
         <Link
-          href="/map"
+          href={`/map?region=${region.id}`}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium backdrop-blur-xl border transition-all hover:brightness-125"
           style={{
             background: 'rgba(5, 10, 15, 0.9)',

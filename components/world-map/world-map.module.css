@@ -1,0 +1,155 @@
+/* World map level-of-detail rules. The viewer toggles .lod1–.lod4, .chartsOn and
+   .namesOff on .root every frame; markers only carry their tier class, so no
+   React re-render is needed while zooming. */
+
+.root {
+  --wm-gold: #d4a84b;
+}
+
+/* OSD canvas + navigator */
+.root :global(.openseadragon-container) {
+  background: radial-gradient(ellipse at 50% 40%, #0b1418 0%, #030508 75%) !important;
+}
+
+.root :global(.navigator) {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  margin: 0 16px 16px 0 !important;
+}
+
+@media (max-width: 640px) {
+  .root :global(.navigator) {
+    display: none !important;
+  }
+}
+
+/* ── Places ─────────────────────────────────────────────── */
+
+.place {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.lod1 .tier1,
+.lod2 .tier2,
+.lod3 .tier3,
+.lod4 .tier4,
+.place.selected {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease, visibility 0s;
+}
+
+.place.selected {
+  z-index: 6;
+}
+
+.place:hover {
+  z-index: 7;
+}
+
+/* Collision pass hides the label but keeps the dot. */
+.collided [data-label] {
+  opacity: 0;
+}
+
+.collided:hover [data-label],
+.place.selected [data-label] {
+  opacity: 1;
+}
+
+.hideLabels .place:not(.selected) [data-label] {
+  display: none;
+}
+
+.hideCanon .canon:not(.selected) {
+  display: none;
+}
+
+.tooltip {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.place:hover .tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.place.selected .tooltip {
+  display: none;
+}
+
+/* ── Region names (world scale) ─────────────────────────── */
+
+.regionName {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 2;
+  transition: opacity 0.4s ease, visibility 0s;
+}
+
+.namesOff .regionName {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+
+/* ── Territories ────────────────────────────────────────── */
+
+.territories {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: opacity 0.4s ease;
+}
+
+.territories polygon {
+  fill: var(--territory-color);
+  fill-opacity: 0;
+  stroke: var(--territory-color);
+  stroke-opacity: 0;
+  stroke-width: 2px;
+  stroke-dasharray: 6 5;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: fill-opacity 0.2s ease, stroke-opacity 0.2s ease;
+}
+
+.territories polygon:hover,
+.territories polygon[data-active='true'] {
+  fill-opacity: 0.12;
+  stroke-opacity: 0.85;
+}
+
+.chartsOn .territories {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hideTerritories .territories {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .place,
+  .regionName,
+  .tooltip,
+  .territories,
+  .territories polygon {
+    transition: none !important;
+  }
+}
