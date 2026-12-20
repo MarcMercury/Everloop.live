@@ -1,16 +1,18 @@
 import { getCreature, type Open5ECreatureAction } from '@/lib/open5e'
 import { formatCr } from '@/lib/dnd-rules/encounters'
 import { ContentAttribution } from '@/components/library/content-attribution'
-import Link from 'next/link'
+import { Skull } from 'lucide-react'
+import { LibraryBanner, creatureTypeArt } from '@/components/library/library-banner'
 import { notFound } from 'next/navigation'
 import { CanonRefs } from '@/components/library/canon-refs'
 
-export const dynamic = 'force-dynamic'
 
 function mod(score: number) {
   const m = Math.floor((score - 10) / 2)
   return m >= 0 ? `+${m}` : `${m}`
 }
+
+export const revalidate = 86400
 
 export default async function MonsterDetailPage({ params }: { params: Promise<{ key: string }> }) {
   const { key } = await params
@@ -30,11 +32,15 @@ export default async function MonsterDetailPage({ params }: { params: Promise<{ 
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-8">
-      <Link href="/library/monsters" className="text-xs text-parchment-muted hover:text-gold">← Monsters</Link>
-      <h1 className="text-3xl font-serif text-parchment mt-2">{m.name}</h1>
-      <p className="text-sm text-parchment-muted italic mt-1 capitalize">
-        {m.size?.name} {m.type?.name} • {m.alignment} • CR {formatCr(m.challenge_rating)} ({m.experience_points?.toLocaleString()} XP)
-      </p>
+      <LibraryBanner
+        title={m.name}
+        subtitle={`${m.size?.name ?? ''} ${m.type?.name ?? ''} • ${m.alignment} • CR ${formatCr(m.challenge_rating)} (${m.experience_points?.toLocaleString()} XP)`}
+        back={{ href: '/library/monsters', label: 'Monsters' }}
+        image={creatureTypeArt(m.type?.key)}
+        icon={Skull}
+        accent="text-rose-300"
+        focus="50% 35%"
+      />
 
       <div className="grid sm:grid-cols-3 gap-3 mt-6 text-sm">
         <Stat label="Armor Class" value={`${m.armor_class}${m.armor_detail ? ` (${m.armor_detail})` : ''}`} />

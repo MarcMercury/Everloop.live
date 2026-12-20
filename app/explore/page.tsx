@@ -5,8 +5,7 @@ import { CanonCard, CanonCardSkeleton } from '@/components/canon-card'
 import type { CanonEntityType } from '@/types/database'
 import { cn } from '@/lib/utils'
 
-// Force dynamic rendering - page depends on searchParams
-export const dynamic = 'force-dynamic'
+// Rendered per request (it reads searchParams); the canon data itself is cached in lib/data/canon.ts.
 
 export const metadata = {
   title: 'The Everloop Archive',

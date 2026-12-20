@@ -4,9 +4,9 @@ import { ContentAttribution } from '@/components/library/content-attribution'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { Skull } from 'lucide-react'
+import { LibraryBanner, LIBRARY_ART } from '@/components/library/library-banner'
 
 export const metadata = { title: 'Monsters — Compendium' }
-export const dynamic = 'force-dynamic'
 
 const TYPES = ['aberration','beast','celestial','construct','dragon','elemental','fey','fiend','giant','humanoid','monstrosity','ooze','plant','undead']
 const CR_OPTIONS = ['0','0.125','0.25','0.5','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30']
@@ -22,13 +22,7 @@ export default async function MonstersPage({ searchParams }: PageProps) {
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-8">
-      <header className="mb-6 flex items-center gap-3">
-        <Skull className="w-7 h-7 text-rose-300" />
-        <div>
-          <h1 className="text-3xl font-serif text-parchment">Monsters</h1>
-          <Link href="/library" className="text-xs text-parchment-muted hover:text-gold">← Library</Link>
-        </div>
-      </header>
+      <LibraryBanner title="Monsters" subtitle="Drift-born and mortal foes, by challenge rating and type." image={LIBRARY_ART.monsters} icon={Skull} accent="text-rose-300" focus="55% 20%" />
 
       <form className="grid sm:grid-cols-4 gap-3 mb-6">
         <input name="q" defaultValue={search} placeholder="Search creatures…" className="sm:col-span-2 bg-charcoal-950 border border-gold/15 rounded-md px-3 py-2 text-sm text-parchment placeholder:text-parchment-muted/60" />

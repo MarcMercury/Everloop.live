@@ -86,6 +86,7 @@ async function checkSupabase(env) {
       ['20261014_001_protect_dm_secrets.sql', '/rpc/get_quest_dm_secrets'],
       ['20261014_002_api_rate_limits.sql', '/rpc/consume_rate_limit'],
       ['20261218_001_quest_ink.sql', '/quest_ink_scripts'],
+      ['20261218_002_api_cost_events.sql', '/api_cost_events'],
     ]
       .filter(([, path]) => !(path in (spec.paths ?? {})))
       .map(([file]) => file)

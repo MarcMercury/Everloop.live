@@ -86,7 +86,9 @@
 | AI SDK v7 tools: `tool({ description, inputSchema: z.object(...), execute })` + `stopWhen: isStepCount(n)` on generateText/streamText (default is 1 step = no answer after a tool call). Reuse `srdTools` from `lib/srd/ai-tools.ts` for rules grounding | 2026-12 |
 | Dead/retired vendors (Dec 2026): Ready Player Me, Hume EVI, Inworld Character Studio, Open5E v1 search. Owlbear Rodeo extensions may not use generative AI | 2026-12 |
 | `quests.metadata` and `quest_sessions.metadata` are PLAYER-READABLE. Never store DM-only content (scripts, branch text, secrets) there; use DM-only RLS tables (e.g. `quest_ink_*`) or the `get_quest_dm_secrets` pattern | 2026-12 |
-| `quest_participants` was dropped in the 2026-05 quest unification; `/api/quests/narrate` still references it and is dead. The live AI DM is `lib/actions/ai-dm.ts` | 2026-12 |
+| `quest_participants` was dropped in the 2026-05 quest unification (the dead `/api/quests/narrate` route that used it was deleted 2026-12-20). The live AI DM is `lib/actions/ai-dm.ts` | 2026-12 |
+| `export const dynamic = 'force-dynamic'` forces EVERY fetch on the page to no-store, silently overriding `next: { revalidate }`. Don't use it just because a page reads searchParams (that's already dynamic) | 2026-12 |
+| Public canon reads go through `lib/data/canon.ts` (`unstable_cache`, tag `CANON_TAG`, cookie-less `createPublicClient()`, no `embedding` column). Admin canon writes call `revalidateTag(CANON_TAG, { expire: 0 })`; Next 16 requires the 2-arg form | 2026-12 |
 | All ElevenLabs/paid API routes MUST require auth to prevent cost abuse | 2025-04 |
 | **Usage tracking:** never construct `new OpenAI(...)` or import `openai` from `@ai-sdk/openai` directly — use `openaiClient(feature)` / `openaiModel(feature, id)` / `trackedOpenAIFetch(feature)` from `lib/usage/openai.ts` so calls appear on `/admin/usage`. Other paid vendors log via `recordUsage()` (`lib/usage/record.ts`); prices live in `lib/usage/pricing.ts` | 2026-12 |
 | Chat Completions streams only report token usage with `stream_options: { include_usage: true }`; AI SDK (Responses API) streams include it automatically | 2026-12 |

@@ -4,7 +4,8 @@ import { createClient, createAdminClient } from '@/lib/supabase/server'
 import { rateLimitError } from '@/lib/rate-limit'
 import { openaiClient, openaiModel } from '@/lib/usage/openai'
 import { generateText } from 'ai'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
+import { CANON_TAG } from '@/lib/data/canon'
 import type { Json } from '@/types/database'
 import type { CanonEntityType } from '@/types/database'
 
@@ -643,6 +644,7 @@ export async function updateEntity(input: UpdateEntityInput): Promise<{
     revalidatePath('/roster')
     revalidatePath(`/create`)
     revalidatePath('/explore')
+    revalidateTag(CANON_TAG, { expire: 0 })
     revalidatePath(`/explore/${input.id}`)
 
     return { success: true }

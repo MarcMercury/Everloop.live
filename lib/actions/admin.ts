@@ -1,7 +1,8 @@
 'use server'
 
 import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
+import { CANON_TAG } from '@/lib/data/canon'
 import { after } from 'next/server'
 import { sendEmail, storyReviewEmail, type StoryReviewDecision } from '@/lib/email'
 import { runLoreAgent } from '@/lib/agents/lore-agent'
@@ -115,6 +116,7 @@ export async function approveStory(storyId: string, reviewNotes?: string) {
   revalidatePath('/admin')
   revalidatePath('/stories')
   revalidatePath('/explore')
+  revalidateTag(CANON_TAG, { expire: 0 })
   revalidatePath('/dashboard')
 
   triggerLoreAgent({
@@ -202,6 +204,7 @@ export async function rejectStory(storyId: string, reason: string) {
   revalidatePath('/admin')
   revalidatePath('/stories')
   revalidatePath('/explore')
+  revalidateTag(CANON_TAG, { expire: 0 })
   notifyAuthorOfReview(storyId, 'reject', reason)
   return { success: true }
 }
@@ -242,6 +245,7 @@ export async function updateCanonEntity(
   
   revalidatePath('/admin/entities')
   revalidatePath('/explore')
+  revalidateTag(CANON_TAG, { expire: 0 })
   return { success: true }
 }
 
@@ -265,6 +269,7 @@ export async function deleteCanonEntity(entityId: string) {
   
   revalidatePath('/admin/entities')
   revalidatePath('/explore')
+  revalidateTag(CANON_TAG, { expire: 0 })
   return { success: true }
 }
 
@@ -299,6 +304,7 @@ export async function createCanonEntity(data: {
   
   revalidatePath('/admin/entities')
   revalidatePath('/explore')
+  revalidateTag(CANON_TAG, { expire: 0 })
   return { success: true }
 }
 
@@ -366,6 +372,7 @@ export async function canonizeEntity(entityId: string): Promise<{
   revalidatePath('/admin/entities')
   revalidatePath('/admin')
   revalidatePath('/explore')
+  revalidateTag(CANON_TAG, { expire: 0 })
   revalidatePath('/roster')
 
   triggerLoreAgent({

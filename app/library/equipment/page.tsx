@@ -1,6 +1,6 @@
-import Link from 'next/link'
 import { WEAPONS, ARMOR } from '@/lib/data/equipment'
 import { Sword } from 'lucide-react'
+import { LibraryBanner, LIBRARY_ART } from '@/components/library/library-banner'
 
 export const metadata = { title: 'Equipment — Compendium' }
 
@@ -24,13 +24,7 @@ export default async function EquipmentPage({ searchParams }: PageProps) {
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-8">
-      <header className="mb-6 flex items-center gap-3">
-        <Sword className="w-7 h-7 text-amber-300" />
-        <div>
-          <h1 className="text-3xl font-serif text-parchment">Equipment</h1>
-          <Link href="/library" className="text-xs text-parchment-muted hover:text-gold">← Library</Link>
-        </div>
-      </header>
+      <LibraryBanner title="Equipment" subtitle="Weapons, armor, and adventuring gear." image={LIBRARY_ART.equipment} icon={Sword} accent="text-amber-300" focus="40% 55%" />
 
       <form className="grid sm:grid-cols-3 gap-3 mb-6">
         <input name="q" defaultValue={params.q} placeholder="Search…" className="sm:col-span-2 bg-charcoal-950 border border-gold/15 rounded-md px-3 py-2 text-sm text-parchment placeholder:text-parchment-muted/60" />

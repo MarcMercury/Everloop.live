@@ -1,11 +1,10 @@
 import { searchMagicItems } from '@/lib/open5e'
 import { ContentAttribution } from '@/components/library/content-attribution'
-import Link from 'next/link'
 import { Suspense } from 'react'
 import { Sparkles } from 'lucide-react'
+import { LibraryBanner, LIBRARY_ART } from '@/components/library/library-banner'
 
 export const metadata = { title: 'Magic Items — Compendium' }
-export const dynamic = 'force-dynamic'
 
 const RARITIES = ['common', 'uncommon', 'rare', 'very-rare', 'legendary', 'artifact']
 
@@ -18,13 +17,7 @@ export default async function MagicItemsPage({ searchParams }: PageProps) {
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-8">
-      <header className="mb-6 flex items-center gap-3">
-        <Sparkles className="w-7 h-7 text-cyan-300" />
-        <div>
-          <h1 className="text-3xl font-serif text-parchment">Magic Items</h1>
-          <Link href="/library" className="text-xs text-parchment-muted hover:text-gold">← Library</Link>
-        </div>
-      </header>
+      <LibraryBanner title="Magic Items" subtitle="Wondrous items, rings, rods, and staves — by rarity and attunement." image={LIBRARY_ART.magicItems} icon={Sparkles} accent="text-cyan-300" focus="55% 40%" />
 
       <form className="grid sm:grid-cols-3 gap-3 mb-6">
         <input name="q" defaultValue={search} placeholder="Search…" className="sm:col-span-2 bg-charcoal-950 border border-gold/15 rounded-md px-3 py-2 text-sm text-parchment placeholder:text-parchment-muted/60" />

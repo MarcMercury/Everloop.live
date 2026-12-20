@@ -1,10 +1,12 @@
 import { getSpell, spellComponents } from '@/lib/open5e'
 import { ContentAttribution } from '@/components/library/content-attribution'
-import Link from 'next/link'
+import { Wand2 } from 'lucide-react'
+import { LibraryBanner, spellSchoolArt } from '@/components/library/library-banner'
 import { notFound } from 'next/navigation'
 import { CanonRefs } from '@/components/library/canon-refs'
 
-export const dynamic = 'force-dynamic'
+
+export const revalidate = 86400
 
 export default async function SpellDetailPage({ params }: { params: Promise<{ key: string }> }) {
   const { key } = await params
@@ -17,13 +19,19 @@ export default async function SpellDetailPage({ params }: { params: Promise<{ ke
 
   return (
     <div className="max-w-3xl mx-auto px-6 py-8">
-      <Link href="/library/spells" className="text-xs text-parchment-muted hover:text-gold">← Spells</Link>
-      <h1 className="text-3xl font-serif text-parchment mt-2">{spell.name}</h1>
-      <p className="text-sm text-parchment-muted italic mt-1 capitalize">
-        {spell.level === 0 ? 'Cantrip' : `Level ${spell.level}`} • {spell.school?.name}
-        {spell.ritual && <span className="text-purple-400"> • Ritual</span>}
-        {spell.concentration && <span className="text-amber-400"> • Concentration</span>}
-      </p>
+      <LibraryBanner
+        title={spell.name}
+        subtitle={[
+          spell.level === 0 ? 'Cantrip' : `Level ${spell.level}`,
+          spell.school?.name,
+          spell.ritual && 'Ritual',
+          spell.concentration && 'Concentration',
+        ].filter(Boolean).join(' • ')}
+        back={{ href: '/library/spells', label: 'Spells' }}
+        image={spellSchoolArt(spell.school?.key)}
+        icon={Wand2}
+        accent="text-violet-300"
+      />
 
       <dl className="grid grid-cols-2 gap-3 mt-6 text-sm">
         <Stat label="Casting Time" value={spell.casting_time} />

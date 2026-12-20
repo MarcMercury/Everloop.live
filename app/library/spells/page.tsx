@@ -3,9 +3,9 @@ import { ContentAttribution } from '@/components/library/content-attribution'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { Wand2 } from 'lucide-react'
+import { LibraryBanner, LIBRARY_ART } from '@/components/library/library-banner'
 
 export const metadata = { title: 'Spells — Compendium' }
-export const dynamic = 'force-dynamic'
 
 const SCHOOLS = ['abjuration', 'conjuration', 'divination', 'enchantment', 'evocation', 'illusion', 'necromancy', 'transmutation']
 const LEVELS = ['0','1','2','3','4','5','6','7','8','9'] as const
@@ -21,13 +21,7 @@ export default async function SpellsPage({ searchParams }: PageProps) {
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-8">
-      <header className="mb-6 flex items-center gap-3">
-        <Wand2 className="w-7 h-7 text-violet-300" />
-        <div>
-          <h1 className="text-3xl font-serif text-parchment">Spells</h1>
-          <Link href="/library" className="text-xs text-parchment-muted hover:text-gold">← Library</Link>
-        </div>
-      </header>
+      <LibraryBanner title="Spells" subtitle="Every SRD spell — by level, school, and class." image={LIBRARY_ART.spells} icon={Wand2} accent="text-violet-300" focus="50% 40%" />
 
       <form className="grid sm:grid-cols-4 gap-3 mb-6" action="">
         <input

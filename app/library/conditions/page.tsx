@@ -1,19 +1,13 @@
-import Link from 'next/link'
 import { CONDITIONS } from '@/lib/dnd-rules/conditions'
 import { FlaskConical } from 'lucide-react'
+import { LibraryBanner, LIBRARY_ART } from '@/components/library/library-banner'
 
 export const metadata = { title: 'Conditions & Rules — Compendium' }
 
 export default function ConditionsPage() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-8">
-      <header className="mb-6 flex items-center gap-3">
-        <FlaskConical className="w-7 h-7 text-emerald-300" />
-        <div>
-          <h1 className="text-3xl font-serif text-parchment">Conditions</h1>
-          <Link href="/library" className="text-xs text-parchment-muted hover:text-gold">← Library</Link>
-        </div>
-      </header>
+      <LibraryBanner title="Conditions" subtitle="Every condition and its effects, for fast in-play lookups." image={LIBRARY_ART.rules} icon={FlaskConical} accent="text-emerald-300" focus="50% 55%" />
 
       <div className="grid sm:grid-cols-2 gap-3">
         {Object.values(CONDITIONS).map((c) => (
