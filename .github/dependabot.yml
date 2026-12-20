@@ -4,11 +4,16 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Groups carry only safe minor/patch bumps. Major upgrades (e.g. TypeScript 7,
+    # ESLint 10, @xyflow/react 13) arrive as individual PRs so one breaking
+    # package can't block every other update.
     groups:
       production-dependencies:
         dependency-type: production
+        update-types: [minor, patch]
       development-dependencies:
         dependency-type: development
+        update-types: [minor, patch]
 
   - package-ecosystem: github-actions
     directory: /
