@@ -8,6 +8,7 @@ import {
   WORLD_MAP_TILE_PREFIX,
   WORLD_REGIONS,
   WORLD_SOURCE,
+  fitZoom,
   regionOverlayRect,
   type WorldPoint,
   type WorldRect,
@@ -22,7 +23,8 @@ export interface WorldViewer {
   viewer: OpenSeadragon.Viewer
   /** `raise` lifts the point above centre by that fraction of the screen height (e.g. above a bottom sheet). */
   flyTo: (point: WorldPoint, zoom: number, raise?: number) => void
-  flyToRect: (rect: WorldRect) => void
+  /** Frame a world rect, but never zoom out further than `minZoom` (centres the rect instead). */
+  flyToRect: (rect: WorldRect, minZoom?: number) => void
   zoomBy: (factor: number) => void
   home: () => void
   /** Draw this region's chart above its neighbours. */
@@ -121,8 +123,14 @@ export function useWorldViewer(
           v.viewport.panTo(new OSD.Point(toViewport(p.x), toViewport(p.y) + dy))
           v.viewport.zoomTo(z)
         },
-        flyToRect: (r) => {
-          v.viewport.fitBounds(new OSD.Rect(toViewport(r.x), toViewport(r.y), toViewport(r.width), toViewport(r.height)))
+        flyToRect: (r, minZoom = 0) => {
+          const size = v.viewport.getContainerSize()
+          if (fitZoom(r, size.y / size.x) >= minZoom) {
+            v.viewport.fitBounds(new OSD.Rect(toViewport(r.x), toViewport(r.y), toViewport(r.width), toViewport(r.height)))
+            return
+          }
+          v.viewport.panTo(point({ x: r.x + r.width / 2, y: r.y + r.height / 2 }))
+          v.viewport.zoomTo(Math.min(MAP_ZOOM_LIMITS.max, minZoom))
         },
         zoomBy: (factor) => v.viewport.zoomBy(factor),
         home: () => v.viewport.goHome(),

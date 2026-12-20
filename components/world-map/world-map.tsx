@@ -8,9 +8,10 @@ import { REGIONS, getRegionById, type RegionId } from '@/lib/data/regions'
 import {
   PLACE_TIER_MIN_ZOOM,
   REGION_FADE,
+  REGION_FOCUS_MIN_ZOOM,
   REGION_NAME_MAX_ZOOM,
   getWorldRegion,
-  regionOverlayRect,
+  regionFocusRect,
   type WorldPoint,
 } from '@/lib/world-map/config'
 import { buildWorldPlaces, tierMinZoom, type WorldPlace } from '@/lib/world-map/places'
@@ -132,7 +133,7 @@ export default function WorldMap({ data }: { data: WorldMapData }) {
   const flyToRegion = useCallback(
     (id: RegionId) => {
       const layer = getWorldRegion(id)
-      if (api && layer) api.flyToRect(regionOverlayRect(layer))
+      if (api && layer) api.flyToRect(regionFocusRect(layer), REGION_FOCUS_MIN_ZOOM)
     },
     [api],
   )

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { getWorldRegion, regionOverlayRect } from '@/lib/world-map/config'
+import {
+  PLACE_TIER_MIN_ZOOM,
+  REGION_FADE,
+  WORLD_REGIONS,
+  getWorldRegion,
+  regionFocusZoom,
+  regionOverlayRect,
+} from '@/lib/world-map/config'
 import { clampIntoPolygon, pointInPolygon } from '@/lib/world-map/geometry'
 import { WORLD_LOCATIONS } from '@/lib/data/region-locations'
 import { entityMapRegion } from '@/lib/world-map/entity-pins'
@@ -71,6 +78,22 @@ describe('buildWorldPlaces', () => {
     expect(karak.kind).toBe('village')
     expect(karak.category).toBe('Settlements')
     expect(karak.description).toMatch(/encampment/i)
+  })
+})
+
+describe('level of detail', () => {
+  // Map container height/width: phone portrait, laptop, desktop, ultra-wide.
+  const ASPECTS = { phone: 784 / 390, laptop: 840 / 1440, desktop: 1020 / 1920, ultrawide: 1380 / 3440 }
+
+  it('shows every place of a region as soon as that region is focused, on any screen', () => {
+    const lastTier = PLACE_TIER_MIN_ZOOM[PLACE_TIER_MIN_ZOOM.length - 1]
+    for (const layer of WORLD_REGIONS) {
+      for (const [screen, aspect] of Object.entries(ASPECTS)) {
+        const zoom = regionFocusZoom(layer, aspect)
+        expect(zoom, `${layer.id} on ${screen}`).toBeGreaterThanOrEqual(lastTier)
+      }
+    }
+    expect(REGION_FADE.end).toBeLessThanOrEqual(lastTier)
   })
 })
 

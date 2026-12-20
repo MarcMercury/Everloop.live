@@ -55,6 +55,11 @@ Rebuild `/map` into a much more detailed, zoomable world map: zoom from the whol
 ## Phase 3 — Locations only (2026-12-20)
 - User: no characters on the maps, only places. `entityMapRegion` now rejects every non-`location` type, which covers the world map, regional pages and Map Maker. The 31 non-location auto-placements (16 characters, 6 monsters, 4 factions, 4 concepts, 1 artifact) had `map_x/map_z/map_placement` removed from the database. The 11 auto-placed locations stay.
 
+## Phase 4 — Every place visible (2026-12-20)
+- Audit: all 159 places are charted. That covers the 151 directory names, 96 Missions places, all canon locations and all but one location description. The exceptions are The Well Site, hidden on purpose since `e219c9b`, and the 8 region entries, shown as region names.
+- Cause of "missing" places: the LOD thresholds. Villages appeared at 4.6× and taverns at 6.5×, but region view is about 2.5×, so only 2–7 of 15–26 places per region showed.
+- Fix: tiers now appear at 1.5×, 1.75×, 2.0× and 2.2×, and charts fade in between 1.5× and 2.2×. Region focus frames the territory with 6% padding and never goes below 2.3×. Browser check: 159/159 places shown at region view in all 8 regions, and 0 hidden after zooming in.
+
 ## Follow-ups
 - Canon entities created **from now on** have no coordinates until someone places them in Map Maker. Consider auto-placing on approval with the same rule.
 - **`regional_state` table is missing in production.** `supabase/migrations/20250404_world_state.sql` was never applied, so the Fray/Stability pulse on region cards is empty. The regional pages, `/api/world-state` and lore-chat log the same error.
