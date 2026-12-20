@@ -52,6 +52,9 @@ Rebuild `/map` into a much more detailed, zoomable world map: zoom from the whol
 - Tests now require that every directory location is charted.
 - **Missions coupling:** `lib/missions/geo.ts` merged `REGION_MAP_LABELS` ahead of its hand-placed `EXTRA_PLACES` (96 names, exactly the ones that previously had no label). The new labels moved those places and broke a Deyune arc ("Broken Teeth Site can never be discovered"). The merge order now prefers `EXTRA_PLACES`, restoring Missions' previous geometry. As a result, `/map` uses the Map Maker positions while Missions uses its own for those 96 places.
 
+## Phase 3 — Locations only (2026-12-20)
+- User: no characters on the maps, only places. `entityMapRegion` now rejects every non-`location` type, which covers the world map, regional pages and Map Maker. The 31 non-location auto-placements (16 characters, 6 monsters, 4 factions, 4 concepts, 1 artifact) had `map_x/map_z/map_placement` removed from the database. The 11 auto-placed locations stay.
+
 ## Follow-ups
 - Canon entities created **from now on** have no coordinates until someone places them in Map Maker. Consider auto-placing on approval with the same rule.
 - **`regional_state` table is missing in production.** `supabase/migrations/20250404_world_state.sql` was never applied, so the Fray/Stability pulse on region cards is empty. The regional pages, `/api/world-state` and lore-chat log the same error.

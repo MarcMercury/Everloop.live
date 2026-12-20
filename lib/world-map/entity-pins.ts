@@ -4,17 +4,22 @@
  */
 
 export interface MapEntityMeta {
+  type: string
   metadata: Record<string, unknown> | null
   extended_lore: Record<string, unknown> | null
 }
 
+/** Only places belong on the maps — never characters, monsters, factions, artifacts or concepts. */
+export const MAP_ENTITY_TYPES: readonly string[] = ['location']
+
 /**
  * Region an entity is explicitly assigned to, or null if it should not be
- * pinned (unassigned, hidden from the map, or the region entity itself).
+ * pinned (not a location, unassigned, hidden from the map, or the region itself).
  */
 export function entityMapRegion(entity: MapEntityMeta): string | null {
   const meta = entity.metadata
   const lore = entity.extended_lore
+  if (!MAP_ENTITY_TYPES.includes(entity.type)) return null
   if (meta?.hidden_from_map) return null
   if (meta?.category === 'Region' || lore?.category === 'Region') return null
   if (typeof meta?.region === 'string') return meta.region

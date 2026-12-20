@@ -14,7 +14,7 @@ export const KIND_STYLE: Record<PlaceKind, KindStyle> = {
   city: { label: 'City', color: '#f0d890', dot: 11, font: 13, icon: '🏙️' },
   landmark: { label: 'Landmark', color: '#c090e0', dot: 10, font: 12.5, icon: '📍' },
   town: { label: 'Town', color: '#d4a84b', dot: 9, font: 12, icon: '🏘️' },
-  canon: { label: 'Community canon', color: '#6ec6ff', dot: 9, font: 11.5, icon: '✦' },
+  canon: { label: 'Canon location', color: '#6ec6ff', dot: 9, font: 11.5, icon: '✦' },
   village: { label: 'Village / settlement', color: '#b0c090', dot: 7, font: 11, icon: '🏡' },
   outpost: { label: 'Outpost / fort', color: '#80b0d0', dot: 7, font: 11, icon: '🏰' },
   ruin: { label: 'Ruin', color: '#a8a29a', dot: 7, font: 11, icon: '🏚️' },

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { getWorldRegion, regionOverlayRect } from '@/lib/world-map/config'
 import { clampIntoPolygon, pointInPolygon } from '@/lib/world-map/geometry'
 import { WORLD_LOCATIONS } from '@/lib/data/region-locations'
+import { entityMapRegion } from '@/lib/world-map/entity-pins'
 import {
   buildWorldPlaces,
   placeId,
@@ -34,7 +35,7 @@ describe('buildWorldPlaces', () => {
     expect(moved.point).toEqual(regionPercentToWorld('bellroot', 50, 60))
   })
 
-  it('merges canon entities into matching labels and pins the rest', () => {
+  it('merges canon locations into matching labels, pins the rest, and drops non-locations', () => {
     const entities: RegionEntityPin[] = [
       { id: 'e1', regionId: 'bellroot', name: 'the bell tree', slug: 'bell-tree', type: 'location', description: null, imageUrl: null, x: 1, z: 1 },
       { id: 'e2', regionId: 'glass', name: 'Mirror Saint', slug: 'mirror-saint', type: 'character', description: 'A watcher.', imageUrl: null, x: 50, z: 50 },
@@ -46,10 +47,8 @@ describe('buildWorldPlaces', () => {
     expect(tree.point).toEqual(regionPercentToWorld('bellroot', 54, 40))
     expect(places.filter((p) => p.id === 'bellroot:the-bell-tree')).toHaveLength(1)
 
-    const saint = places.find((p) => p.id === 'glass:mirror-saint')!
-    expect(saint.kind).toBe('canon')
-    expect(saint.tier).toBe(3)
-    expect(saint.point).toEqual(regionPercentToWorld('glass', 50, 50))
+    // Only locations belong on the map — characters etc. are dropped entirely.
+    expect(places.find((p) => p.id === 'glass:mirror-saint')).toBeUndefined()
 
     const forge = places.find((p) => p.id === 'ashen:unplaced-forge')!
     expect(forge.tier).toBe(2)
@@ -72,6 +71,16 @@ describe('buildWorldPlaces', () => {
     expect(karak.kind).toBe('village')
     expect(karak.category).toBe('Settlements')
     expect(karak.description).toMatch(/encampment/i)
+  })
+})
+
+describe('entityMapRegion', () => {
+  it('only pins location entities', () => {
+    const base = { metadata: { region: 'bellroot' }, extended_lore: null }
+    expect(entityMapRegion({ ...base, type: 'location' })).toBe('bellroot')
+    for (const type of ['character', 'monster', 'faction', 'artifact', 'concept']) {
+      expect(entityMapRegion({ ...base, type })).toBeNull()
+    }
   })
 })
 

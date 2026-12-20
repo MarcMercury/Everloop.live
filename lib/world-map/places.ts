@@ -16,6 +16,7 @@ import {
   regionOverlayRect,
   type WorldPoint,
 } from './config'
+import { MAP_ENTITY_TYPES } from './entity-pins'
 import { clampIntoPolygon } from './geometry'
 
 export type PlaceKind = MapLabel['size'] | 'canon'
@@ -156,8 +157,9 @@ export function buildWorldPlaces(
     }
   }
 
-  // 2. Canon entities: enrich a matching label, otherwise become their own pin.
+  // 2. Canon locations: enrich a matching label, otherwise become their own pin.
   for (const e of entities) {
+    if (!MAP_ENTITY_TYPES.includes(e.type)) continue
     const id = placeId(e.regionId, e.name)
     const entity: PlaceEntity = { id: e.id, slug: e.slug, type: e.type, imageUrl: e.imageUrl }
     const existing = places.get(id)
@@ -172,8 +174,7 @@ export function buildWorldPlaces(
       regionId: e.regionId,
       kind: 'canon',
       category: categoryOf.get(id) ?? null,
-      // Canon places surface with towns; characters, artifacts, etc. wait for closer zoom.
-      tier: e.type === 'location' ? PLACE_TIER_BY_KIND.canon : 3,
+      tier: PLACE_TIER_BY_KIND.canon,
       point: e.x !== null && e.z !== null ? placeOnWorld(e.regionId, e.x, e.z) : null,
       description: e.description ?? LOCATION_DESCRIPTIONS[e.name] ?? null,
       entity,

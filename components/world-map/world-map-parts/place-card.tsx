@@ -157,7 +157,7 @@ function RegionBody({
 
       <p className="mt-3 text-[11px] text-parchment-muted">
         {charted.length} of {geography.length} known places charted
-        {canonCount > 0 && <> · {canonCount} community canon {canonCount === 1 ? 'entry' : 'entries'}</>}
+        {canonCount > 0 && <> · {canonCount} canon {canonCount === 1 ? 'location' : 'locations'}</>}
       </p>
       {notable.length > 0 && (
         <ul className="mt-2 flex flex-wrap gap-1.5">

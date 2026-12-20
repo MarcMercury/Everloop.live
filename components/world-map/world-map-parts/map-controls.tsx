@@ -60,7 +60,7 @@ export function MapControls({ layers, onLayersChange, onZoomIn, onZoomOut, onHom
               [
                 ['labels', 'Place names'],
                 ['territories', 'Region borders'],
-                ['canon', 'Community canon pins'],
+                ['canon', 'Canon locations'],
               ] as const
             ).map(([key, label]) => (
               <label key={key} className="flex cursor-pointer items-center gap-2 py-1 text-xs text-parchment-muted hover:text-parchment">
