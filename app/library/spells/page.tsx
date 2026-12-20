@@ -1,4 +1,5 @@
 import { searchSpells } from '@/lib/open5e'
+import { ContentAttribution } from '@/components/library/content-attribution'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { Wand2 } from 'lucide-react'
@@ -50,6 +51,7 @@ export default async function SpellsPage({ searchParams }: PageProps) {
       <Suspense fallback={<p className="text-parchment-muted">Loading…</p>}>
         <SpellResults search={search} level={level} school={school} classKey={classKey} />
       </Suspense>
+      <ContentAttribution />
     </div>
   )
 }
@@ -88,9 +90,9 @@ async function SpellResults({ search, level, school, classKey }: { search?: stri
               </td>
               <td className="px-3 py-2 text-parchment-muted capitalize">{s.school?.name}</td>
               <td className="px-3 py-2 text-parchment-muted">{s.casting_time}</td>
-              <td className="px-3 py-2 text-parchment-muted">{s.range}</td>
+              <td className="px-3 py-2 text-parchment-muted">{s.range_text}</td>
               <td className="px-3 py-2 text-xs">
-                {s.requires_concentration && <span className="text-amber-400 mr-1">CONC</span>}
+                {s.concentration && <span className="text-amber-400 mr-1">CONC</span>}
                 {s.ritual && <span className="text-purple-400">RIT</span>}
               </td>
             </tr>

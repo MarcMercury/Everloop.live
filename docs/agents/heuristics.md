@@ -77,6 +77,16 @@
 | Open5E SRD data is static — use `next: { revalidate: 86400 }` (24h cache) on fetch calls | 2025-04 |
 | Open5E v2 endpoints use `key` not `slug` for resource identifiers | 2025-04 |
 | dnd5eapi.co uses `index` (kebab-case) for resource IDs, e.g., `fire-bolt`, `chain-mail` | 2025-04 |
+| **Open5E v2 silently IGNORES unknown query params** and returns the full list (e.g. `search`, `type__key`, `rarity__key`, `challenge_rating_decimal`). Before adding a filter, verify the count changes with a bogus value. Verified filters are listed at the top of `lib/open5e.ts` | 2026-12 |
+| Open5E v2 text search is `name__icontains` — but conditions/classes/weapons/armor ignore even that, so `lib/open5e.ts` filters those locally. Environments and rule bodies aren't filterable server-side either | 2026-12 |
+| Open5E v2 creatures return `challenge_rating` as a number (0.25) + `ability_scores`/`modifiers` objects + a single `actions[]` split by `action_type`. Use `formatCr()` for display and before `crToXp()` | 2026-12 |
+| Open5E v1 `/search/` is gone (404); dnd5eapi `/rule-sections` is gone (folded into `/rules`) | 2026-12 |
+| Use `fields=a,b,c` + `limit≤1000` on Open5E to pull whole SRD lists cheaply (e.g. 325 SRD creatures) for local filtering | 2026-12 |
+| Curated SRD helpers live under `/api/srd/*` (rules, encounter, treasure, character); `/api/open5e` + `/api/dnd5e` stay raw proxies. Pure math in `lib/dnd-rules/`, fetch+compose in `lib/srd/` | 2026-12 |
+| AI SDK v7 tools: `tool({ description, inputSchema: z.object(...), execute })` + `stopWhen: isStepCount(n)` on generateText/streamText (default is 1 step = no answer after a tool call). Reuse `srdTools` from `lib/srd/ai-tools.ts` for rules grounding | 2026-12 |
+| Dead/retired vendors (Dec 2026): Ready Player Me, Hume EVI, Inworld Character Studio, Open5E v1 search. Owlbear Rodeo extensions may not use generative AI | 2026-12 |
+| `quests.metadata` and `quest_sessions.metadata` are PLAYER-READABLE. Never store DM-only content (scripts, branch text, secrets) there; use DM-only RLS tables (e.g. `quest_ink_*`) or the `get_quest_dm_secrets` pattern | 2026-12 |
+| `quest_participants` was dropped in the 2026-05 quest unification; `/api/quests/narrate` still references it and is dead. The live AI DM is `lib/actions/ai-dm.ts` | 2026-12 |
 | All ElevenLabs/paid API routes MUST require auth to prevent cost abuse | 2025-04 |
 | **Usage tracking:** never construct `new OpenAI(...)` or import `openai` from `@ai-sdk/openai` directly — use `openaiClient(feature)` / `openaiModel(feature, id)` / `trackedOpenAIFetch(feature)` from `lib/usage/openai.ts` so calls appear on `/admin/usage`. Other paid vendors log via `recordUsage()` (`lib/usage/record.ts`); prices live in `lib/usage/pricing.ts` | 2026-12 |
 | Chat Completions streams only report token usage with `stream_options: { include_usage: true }`; AI SDK (Responses API) streams include it automatically | 2026-12 |

@@ -1,6 +1,7 @@
 'use client'
 
 import { Card } from '@/components/ui/card'
+import { SrdReferencePanel } from '../srd-reference-panel'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -220,6 +221,8 @@ export function StepClass({
           </div>
         </Card>
       )}
+
+      {charClass && <SrdReferencePanel kind="class" name={charClass} level={level} />}
 
       {/* Skill Proficiencies — chosen from class list */}
       {cd && cd.skillChoice.from.length > 0 && (() => {

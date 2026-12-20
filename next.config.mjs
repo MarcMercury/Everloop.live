@@ -6,6 +6,10 @@ const ASSET_ROOT_FILES = ['everloop-map-base.png', 'everloop-map-base-old.png']
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  allowedDevOrigins: ['127.0.0.1', 'localhost'],
+  experimental: {
+    agentUpgrade: 'security',
+  },
   // The lore agent reads these hand-authored lore books from disk at runtime.
   outputFileTracingIncludes: {
     '/**': [

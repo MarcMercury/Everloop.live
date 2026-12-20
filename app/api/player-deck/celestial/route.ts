@@ -1,9 +1,10 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
 import { openaiModel } from '@/lib/usage/openai'
-import { streamText } from 'ai'
+import { isStepCount, streamText } from 'ai'
 import { rateLimitResponse } from '@/lib/rate-limit'
 import { AI_MODELS } from '@/lib/ai/models'
+import { srdTools, SRD_TOOLS_PROMPT } from '@/lib/srd/ai-tools'
 
 export const runtime = 'nodejs'
 
@@ -59,11 +60,15 @@ ${charContext}
 9. **Format for quick scanning** — use bullet points, bold key actions, and keep it tablet-readable
 
 When suggesting spells or abilities, format them as: **Spell Name** (Level X, Slot Cost) — brief effect description.
-When suggesting skill checks, format as: **Skill (Ability)** — DC estimate and what it might reveal.`
+When suggesting skill checks, format as: **Skill (Ability)** — DC estimate and what it might reveal.
+
+${SRD_TOOLS_PROMPT}`
 
   const result = streamText({
     model: openaiModel('celestial', AI_MODELS.text),
     system: systemPrompt,
+    tools: srdTools,
+    stopWhen: isStepCount(3),
     messages: [
       ...(context ? [{ role: 'user' as const, content: `Current situation context: ${context}` }] : []),
       { role: 'user', content: question },

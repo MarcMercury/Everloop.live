@@ -1,4 +1,5 @@
 import { searchMagicItems } from '@/lib/open5e'
+import { ContentAttribution } from '@/components/library/content-attribution'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { Sparkles } from 'lucide-react'
@@ -37,6 +38,7 @@ export default async function MagicItemsPage({ searchParams }: PageProps) {
       <Suspense fallback={<p className="text-parchment-muted">Loading…</p>}>
         <Results search={search} rarity={rarity} />
       </Suspense>
+      <ContentAttribution />
     </div>
   )
 }
@@ -62,7 +64,7 @@ async function Results({ search, rarity }: { search?: string; rarity?: string })
               </p>
             </div>
           </div>
-          {it.description && <p className="text-xs text-parchment-muted mt-2 line-clamp-3">{it.description}</p>}
+          {it.desc && <p className="text-xs text-parchment-muted mt-2 line-clamp-3">{it.desc}</p>}
         </li>
       ))}
     </ul>

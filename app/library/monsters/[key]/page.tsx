@@ -1,4 +1,6 @@
-import { getCreature } from '@/lib/open5e'
+import { getCreature, type Open5ECreatureAction } from '@/lib/open5e'
+import { formatCr } from '@/lib/dnd-rules/encounters'
+import { ContentAttribution } from '@/components/library/content-attribution'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { CanonRefs } from '@/components/library/canon-refs'
@@ -15,55 +17,70 @@ export default async function MonsterDetailPage({ params }: { params: Promise<{ 
   let m
   try { m = await getCreature(key) } catch { notFound() }
 
+  const byType = (t: string) => (m.actions ?? []).filter((a: Open5ECreatureAction) => a.action_type === t)
+  const actionGroups: [string, Open5ECreatureAction[]][] = [
+    ['Actions', byType('ACTION')],
+    ['Bonus Actions', byType('BONUS_ACTION')],
+    ['Reactions', byType('REACTION')],
+    ['Legendary Actions', byType('LEGENDARY_ACTION')],
+    ['Lair Actions', byType('LAIR_ACTION')],
+  ]
+  const scores = m.ability_scores
+  const ri = m.resistances_and_immunities
+
   return (
     <div className="max-w-4xl mx-auto px-6 py-8">
       <Link href="/library/monsters" className="text-xs text-parchment-muted hover:text-gold">← Monsters</Link>
       <h1 className="text-3xl font-serif text-parchment mt-2">{m.name}</h1>
       <p className="text-sm text-parchment-muted italic mt-1 capitalize">
-        {m.size?.name} {m.type?.name} • {m.alignment} • CR {m.challenge_rating_text} ({m.experience_points?.toLocaleString()} XP)
+        {m.size?.name} {m.type?.name} • {m.alignment} • CR {formatCr(m.challenge_rating)} ({m.experience_points?.toLocaleString()} XP)
       </p>
 
       <div className="grid sm:grid-cols-3 gap-3 mt-6 text-sm">
-        <Stat label="Armor Class" value={`${m.armor_class}${m.armor_description ? ` (${m.armor_description})` : ''}`} />
-        <Stat label="Hit Points" value={`${m.hit_points} (${m.hit_dice})`} />
-        <Stat label="Speed" value={Object.entries(m.speed || {}).map(([k,v]) => `${k} ${v} ft`).join(', ')} />
+        <Stat label="Armor Class" value={`${m.armor_class}${m.armor_detail ? ` (${m.armor_detail})` : ''}`} />
+        <Stat label="Hit Points" value={`${m.hit_points}${m.hit_dice ? ` (${m.hit_dice})` : ''}`} />
+        <Stat label="Speed" value={Object.entries(m.speed || {}).filter(([k]) => k !== 'unit' && k !== 'hover').map(([k,v]) => `${k} ${v} ft`).join(', ')} />
       </div>
 
-      <div className="grid grid-cols-6 gap-2 mt-4 text-center">
-        {([['STR', m.strength],['DEX', m.dexterity],['CON', m.constitution],['INT', m.intelligence],['WIS', m.wisdom],['CHA', m.charisma]] as const).map(([k,v]) => (
-          <div key={k} className="rounded-md bg-teal-rich/30 border border-gold/10 px-2 py-2">
-            <div className="text-xs uppercase tracking-wider text-parchment-muted">{k}</div>
-            <div className="text-parchment text-lg font-mono">{v}</div>
-            <div className="text-xs text-gold font-mono">{mod(v)}</div>
-          </div>
-        ))}
-      </div>
+      {scores && (
+        <div className="grid grid-cols-6 gap-2 mt-4 text-center">
+          {([['STR', scores.strength],['DEX', scores.dexterity],['CON', scores.constitution],['INT', scores.intelligence],['WIS', scores.wisdom],['CHA', scores.charisma]] as const).map(([k,v]) => (
+            <div key={k} className="rounded-md bg-teal-rich/30 border border-gold/10 px-2 py-2">
+              <div className="text-xs uppercase tracking-wider text-parchment-muted">{k}</div>
+              <div className="text-parchment text-lg font-mono">{v}</div>
+              <div className="text-xs text-gold font-mono">{mod(v)}</div>
+            </div>
+          ))}
+        </div>
+      )}
 
-      {m.special_abilities?.length > 0 && (
-        <Section title="Special Abilities">
-          {m.special_abilities.map((a, i) => (
-            <Ability key={i} name={a.name} desc={a.description} />
+      {ri && (ri.damage_resistances_display || ri.damage_immunities_display || ri.condition_immunities_display || ri.damage_vulnerabilities_display) && (
+        <div className="grid sm:grid-cols-2 gap-3 mt-4 text-sm">
+          {ri.damage_vulnerabilities_display && <Stat label="Vulnerabilities" value={ri.damage_vulnerabilities_display} />}
+          {ri.damage_resistances_display && <Stat label="Resistances" value={ri.damage_resistances_display} />}
+          {ri.damage_immunities_display && <Stat label="Damage Immunities" value={ri.damage_immunities_display} />}
+          {ri.condition_immunities_display && <Stat label="Condition Immunities" value={ri.condition_immunities_display} />}
+        </div>
+      )}
+
+      {m.traits?.length > 0 && (
+        <Section title="Traits">
+          {m.traits.map((a, i) => (
+            <Ability key={i} name={a.name} desc={a.desc} />
           ))}
         </Section>
       )}
 
-      {m.actions?.length > 0 && (
-        <Section title="Actions">
-          {m.actions.map((a, i) => (
-            <Ability key={i} name={a.name} desc={a.description} />
+      {actionGroups.map(([title, list]) => list.length > 0 && (
+        <Section key={title} title={title}>
+          {list.map((a, i) => (
+            <Ability key={i} name={a.name} desc={a.desc} />
           ))}
         </Section>
-      )}
-
-      {m.legendary_actions?.length > 0 && (
-        <Section title="Legendary Actions">
-          {m.legendary_actions.map((a, i) => (
-            <Ability key={i} name={a.name} desc={a.description} />
-          ))}
-        </Section>
-      )}
+      ))}
 
       <CanonRefs searchTerm={m.name} />
+      <ContentAttribution document={m.document} />
     </div>
   )
 }

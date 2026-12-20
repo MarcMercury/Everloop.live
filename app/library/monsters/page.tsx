@@ -1,4 +1,6 @@
 import { searchCreatures } from '@/lib/open5e'
+import { formatCr } from '@/lib/dnd-rules/encounters'
+import { ContentAttribution } from '@/components/library/content-attribution'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { Skull } from 'lucide-react'
@@ -16,7 +18,7 @@ export default async function MonstersPage({ searchParams }: PageProps) {
   const search = params.q?.trim() || undefined
   const cr = params.cr || undefined
   const type = params.type || undefined
-  const ordering = params.ordering || 'challenge_rating_decimal'
+  const ordering = params.ordering || 'challenge_rating'
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-8">
@@ -39,8 +41,8 @@ export default async function MonstersPage({ searchParams }: PageProps) {
           {TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
         </select>
         <select name="ordering" defaultValue={ordering} className="bg-charcoal-950 border border-gold/15 rounded-md px-3 py-2 text-sm text-parchment">
-          <option value="challenge_rating_decimal">Sort: CR ↑</option>
-          <option value="-challenge_rating_decimal">Sort: CR ↓</option>
+          <option value="challenge_rating">Sort: CR ↑</option>
+          <option value="-challenge_rating">Sort: CR ↓</option>
           <option value="name">Sort: Name A→Z</option>
         </select>
         <button type="submit" className="sm:col-span-4 bg-gold/20 hover:bg-gold/30 border border-gold/30 text-gold py-2 rounded-md text-sm font-medium">Apply Filters</button>
@@ -49,6 +51,7 @@ export default async function MonstersPage({ searchParams }: PageProps) {
       <Suspense fallback={<p className="text-parchment-muted">Loading…</p>}>
         <Results search={search} cr={cr} type={type} ordering={ordering} />
       </Suspense>
+      <ContentAttribution />
     </div>
   )
 }
@@ -80,7 +83,7 @@ async function Results({ search, cr, type, ordering }: { search?: string; cr?: s
         <tbody className="divide-y divide-gold/5">
           {data.results.map((m) => (
             <tr key={m.key} className="hover:bg-gold/5">
-              <td className="px-3 py-2 text-rose-300 font-mono">{m.challenge_rating_text}</td>
+              <td className="px-3 py-2 text-rose-300 font-mono">{formatCr(m.challenge_rating)}</td>
               <td className="px-3 py-2">
                 <Link href={`/library/monsters/${m.key}`} className="text-parchment hover:text-gold font-medium">
                   {m.name}

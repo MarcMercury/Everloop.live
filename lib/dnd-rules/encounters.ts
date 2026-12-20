@@ -148,5 +148,14 @@ export const CR_XP_TABLE: Record<string, number> = {
 }
 
 export function crToXp(cr: string | number): number {
-  return CR_XP_TABLE[String(cr)] ?? 0
+  return CR_XP_TABLE[typeof cr === 'number' ? formatCr(cr) : String(cr)] ?? 0
+}
+
+/** 0.125 → "1/8", 0.25 → "1/4", 0.5 → "1/2", 5 → "5". */
+export function formatCr(cr: number | null | undefined): string {
+  if (cr === null || cr === undefined || !Number.isFinite(cr)) return '?'
+  if (cr === 0.125) return '1/8'
+  if (cr === 0.25) return '1/4'
+  if (cr === 0.5) return '1/2'
+  return String(cr)
 }

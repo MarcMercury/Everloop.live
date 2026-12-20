@@ -27,6 +27,7 @@
         "vitest.explorer",
         "github.vscode-github-actions",
         "github.vscode-pull-request-github",
+        "ms-playwright.playwright",
         "streetsidesoftware.code-spell-checker",
         "mikestead.dotenv"
       ]

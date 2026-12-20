@@ -17,7 +17,7 @@ import type {
 } from '@/types/quest'
 import {
   Play, Square, ArrowLeft, Send, Dice1, Crown, Users, Map, EyeOff, Sparkles, Flame, Shield, MessageSquare, Zap, Bot,
-  Printer, Feather, Star, Cog, Swords,
+  Printer, Feather, Star, Cog, Swords, BookMarked,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -30,6 +30,7 @@ import { supabase } from '@/lib/supabase/client'
 import { Generate3DButton } from '@/components/3d/generate-3d-button'
 import { CombatTracker } from '@/components/quests/combat-tracker'
 import { DMScreenBar } from '@/components/quests/dm-screen-bar'
+import { InkStoryPanel } from '@/components/quests/ink-story-panel'
 
 interface Props {
   campaign: Quest
@@ -55,7 +56,7 @@ export function DMControlPanelClient({
   const router = useRouter()
   const [session, setSession] = useState(initialSession)
   const [messages, setMessages] = useState(initialMessages)
-  const [activeTab, setActiveTab] = useState<'narrate' | 'players' | 'scenes' | 'npcs' | 'idols' | 'dice' | 'combat' | 'cogs'>('narrate')
+  const [activeTab, setActiveTab] = useState<'narrate' | 'story' | 'players' | 'scenes' | 'npcs' | 'idols' | 'dice' | 'combat' | 'cogs'>('narrate')
   const [messageInput, setMessageInput] = useState('')
   const [narrationInput, setNarrationInput] = useState('')
   const [whisperTarget, setWhisperTarget] = useState<string | null>(null)
@@ -425,6 +426,7 @@ export function DMControlPanelClient({
         <div className="w-12 bg-teal-deep border-r border-gold/10 flex flex-col items-center py-2 gap-1">
           {[
             { id: 'narrate' as const, icon: MessageSquare, label: 'Narrate' },
+            { id: 'story' as const, icon: BookMarked, label: 'Story Thread' },
             { id: 'players' as const, icon: Users, label: 'Players' },
             { id: 'scenes' as const, icon: Map, label: 'Scenes' },
             { id: 'npcs' as const, icon: Shield, label: 'NPCs' },
@@ -677,6 +679,10 @@ export function DMControlPanelClient({
                 )
               })}
             </div>
+          )}
+
+          {activeTab === 'story' && (
+            <InkStoryPanel questId={campaign.id} sessionId={session?.id ?? null} />
           )}
 
           {activeTab === 'cogs' && (

@@ -83,10 +83,11 @@ async function checkSupabase(env) {
       headers: { apikey: service, Authorization: `Bearer ${service}` },
     }).then((r) => (r.ok ? r.json() : { paths: {} }))
     const pending = [
-      ['20261014_001_protect_dm_secrets.sql', 'get_quest_dm_secrets'],
-      ['20261014_002_api_rate_limits.sql', 'consume_rate_limit'],
+      ['20261014_001_protect_dm_secrets.sql', '/rpc/get_quest_dm_secrets'],
+      ['20261014_002_api_rate_limits.sql', '/rpc/consume_rate_limit'],
+      ['20261218_001_quest_ink.sql', '/quest_ink_scripts'],
     ]
-      .filter(([, rpc]) => !(`/rpc/${rpc}` in (spec.paths ?? {})))
+      .filter(([, path]) => !(path in (spec.paths ?? {})))
       .map(([file]) => file)
     if (pending.length) console.log(`! Pending migrations: ${pending.join(', ')} → npm run db:migrate -- <files>`)
     else console.log('✓ Known migrations applied')

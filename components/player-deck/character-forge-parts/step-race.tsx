@@ -1,6 +1,7 @@
 'use client'
 
 import { Card } from '@/components/ui/card'
+import { SrdReferencePanel } from '../srd-reference-panel'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
@@ -146,6 +147,12 @@ export function StepRace({
           </div>
 
         </Card>
+      )}
+
+      {race && (
+        <div className="md:col-span-2">
+          <SrdReferencePanel kind="race" name={race} subrace={subrace || undefined} />
+        </div>
       )}
     </div>
   )

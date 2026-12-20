@@ -7,8 +7,9 @@ import { useRouter } from 'next/navigation'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Search, Plus, Minus, Swords, Sparkles, AlertTriangle, Flame, Trash2 } from 'lucide-react'
-import { assessEncounter, type EncounterAssessment } from '@/lib/dnd-rules/encounters'
+import { assessEncounter, formatCr, type EncounterAssessment } from '@/lib/dnd-rules/encounters'
 import { startCombat, type Combatant } from '@/lib/actions/combat'
+import { EncounterSuggester } from '@/components/quests/encounter-suggester'
 import type { Quest, QuestPlayer, QuestSession } from '@/types/quest'
 
 interface SearchHit {
@@ -79,19 +80,19 @@ export function EncounterBuilderClient({ quest, players, session }: Props) {
         key: string
         name: string
         type?: { name?: string }
-        challenge_rating_text?: string
+        challenge_rating?: number
         hit_points?: number
         armor_class?: number
-        dexterity?: number
+        modifiers?: { dexterity?: number }
         experience_points?: number
       }) => ({
         key: c.key,
         name: c.name,
         type: c.type?.name ?? '—',
-        cr: c.challenge_rating_text ?? '?',
+        cr: formatCr(c.challenge_rating),
         hp: c.hit_points ?? 10,
         ac: c.armor_class ?? 10,
-        dexMod: Math.floor(((c.dexterity ?? 10) - 10) / 2),
+        dexMod: c.modifiers?.dexterity ?? 0,
         xp: c.experience_points ?? 0,
       }))
       setHits(results)
@@ -211,6 +212,15 @@ export function EncounterBuilderClient({ quest, players, session }: Props) {
           </div>
         )}
       </div>
+
+      <EncounterSuggester
+        partyLevels={partyLevels}
+        frayHigh={frayHigh}
+        onUse={(rows) => {
+          setEncounter(rows)
+          toast.success('Encounter loaded — tweak counts or start combat.')
+        }}
+      />
 
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Search */}

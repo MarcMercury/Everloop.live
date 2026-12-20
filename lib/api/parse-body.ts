@@ -46,3 +46,28 @@ export async function parseBody<T>(
 
   return { ok: true, data: result.data }
 }
+
+/**
+ * Validate URL search params against a Zod schema (use `z.coerce` for numbers).
+ * Repeated keys are collapsed to their last value.
+ */
+export function parseQuery<T>(
+  searchParams: URLSearchParams,
+  schema: ZodType<T>
+): ParseSuccess<T> | ParseFailure {
+  const result = schema.safeParse(Object.fromEntries(searchParams.entries()))
+  if (!result.success) {
+    const issues = result.error.issues.map((i) => ({
+      path: i.path.join('.') || '(root)',
+      message: i.message,
+    }))
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { error: 'Invalid query parameters', issues },
+        { status: 400 }
+      ),
+    }
+  }
+  return { ok: true, data: result.data }
+}

@@ -5,6 +5,7 @@ import { rateLimitError } from '@/lib/rate-limit'
 import type { SceneMood } from '@/types/quest'
 import { attachDmSecrets, QUEST_NPC_PUBLIC_COLUMNS } from '@/lib/quests/columns'
 import { AI_MODELS } from '@/lib/ai/models'
+import { getInkBeatPrompt } from '@/lib/quests/ink-context'
 
 /**
  * AI Co-DM System
@@ -64,8 +65,9 @@ export async function generateAINarration(input: AINarrationInput): Promise<AINa
   const limitError = await rateLimitError(supabase, user.id, 'ai:text', 'ai-narration')
   if (limitError) return { success: false, error: limitError }
 
-  // Build the system prompt based on Everloop lore
-  const systemPrompt = buildSystemPrompt(input)
+  // Build the system prompt based on Everloop lore (+ the DM's authored ink beat, if any)
+  const inkBeat = await getInkBeatPrompt(supabase, input.sessionId)
+  const systemPrompt = buildSystemPrompt(input) + (inkBeat ? `\n\n${inkBeat}` : '')
   const userPrompt = buildUserPrompt(input)
 
   try {

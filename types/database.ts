@@ -384,6 +384,15 @@ type DeclaredTables = {
   quest_dice_rolls: TableFrom<QuestDiceRoll>
   narrative_idols: TableFrom<NarrativeIdol>
   quest_npcs: TableFrom<QuestNpc>
+  // DM-only ink story threads (migration 20261218_001_quest_ink.sql)
+  quest_ink_scripts: TableFrom<
+    { quest_id: string; source: string; compiled: string | null; updated_at: string },
+    { quest_id: string; source: string; compiled?: string | null; updated_at?: string }
+  >
+  quest_ink_runs: TableFrom<
+    { session_id: string; quest_id: string; state: string; current: Json; script_updated_at: string | null; updated_at: string },
+    { session_id: string; quest_id: string; state: string; current?: Json; script_updated_at?: string | null; updated_at?: string }
+  >
   // AI / API cost ledger (migration 20261218_002_api_cost_events.sql)
   api_cost_events: TableFrom<
     {
